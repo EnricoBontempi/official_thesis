@@ -14,6 +14,7 @@ Subcommands (all print to stdout, machine readable):
 from __future__ import annotations
 
 import json
+import os
 import shlex
 import sys
 from pathlib import Path
@@ -87,7 +88,10 @@ def main(argv: list[str]) -> int:
             print(p)
         return 0
     if cmd == "plan":
-        plan = plan_attempt(Path(argv[2]), argv[3], slurm_job_id=argv[4], restart_count=int(argv[5]))
+        plan = plan_attempt(
+            Path(argv[2]), argv[3], slurm_job_id=argv[4], restart_count=int(argv[5]),
+            adopt_job_id=os.environ.get("S7_ADOPT_JOB_ID") or None,
+        )
         print(plan.to_json())
         return 0
     if cmd == "plan-extend":

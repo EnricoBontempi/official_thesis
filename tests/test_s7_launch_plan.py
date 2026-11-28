@@ -184,3 +184,43 @@ def test_preserve_tranche_copies_byte_identical_and_keeps_originals(tmp_path):
     assert (dest / "MANIFEST.json").is_file()
     with pytest.raises(FileExistsError):
         preserve_tranche(tmp_path / RUN, "tranche1_epoch1000", {})  # never overwrites a preserved tranche
+
+
+# ---- operational recovery: adopting an extension job that was killed and silently not continued ----
+def _killed_extension(root: Path, job: str = "555") -> None:
+    ledger_append(root, RUN, {"event": "attempt_start", "slurm_job_id": "100", "restart_count": 1})
+    ledger_append(root, RUN, {"event": "attempt_end", "slurm_job_id": "100", "restart_count": 1, "rc": "0"})
+    ledger_append(root, RUN, {"event": "extension_start", "slurm_job_id": job})
+    ledger_append(root, RUN, {"event": "attempt_start", "slurm_job_id": job, "restart_count": 0, "action": "extend"})
+    ledger_append(root, RUN, {"event": "signal", "slurm_job_id": job})
+    ledger_append(root, RUN, {"event": "attempt_end", "slurm_job_id": job, "restart_count": 0, "rc": "143"})
+
+
+def test_new_job_is_refused_without_adoption(tmp_path):
+    _killed_extension(tmp_path)
+    _ckpt(tmp_path / RUN / "checkpoints" / "last.pt", epoch=1091)
+    assert plan_attempt(tmp_path, RUN, slurm_job_id="777", restart_count=0).action == "refuse"
+
+
+def test_adoption_resumes_killed_extension_from_own_last_checkpoint(tmp_path):
+    _killed_extension(tmp_path)
+    _ckpt(tmp_path / RUN / "checkpoints" / "last.pt", epoch=1091)
+    p = plan_attempt(tmp_path, RUN, slurm_job_id="777", restart_count=0, adopt_job_id="555")
+    assert p.action == "resume" and p.details["epoch"] == 1091 and "adopted" in p.reason
+
+
+def test_adoption_refused_if_job_is_not_the_last_or_ended_ok(tmp_path):
+    _killed_extension(tmp_path)
+    _ckpt(tmp_path / RUN / "checkpoints" / "last.pt", epoch=1091)
+    # a later attempt by another job exists -> the adopted job is no longer the last one
+    ledger_append(tmp_path, RUN, {"event": "attempt_start", "slurm_job_id": "888", "restart_count": 0})
+    assert plan_attempt(tmp_path, RUN, slurm_job_id="777", restart_count=0, adopt_job_id="555").action == "refuse"
+    # wrong id
+    assert plan_attempt(tmp_path, RUN, slurm_job_id="777", restart_count=0, adopt_job_id="999").action == "refuse"
+
+
+def test_adoption_refused_when_adopted_job_ended_cleanly(tmp_path):
+    ledger_append(tmp_path, RUN, {"event": "attempt_start", "slurm_job_id": "555", "restart_count": 0})
+    ledger_append(tmp_path, RUN, {"event": "attempt_end", "slurm_job_id": "555", "rc": "0"})
+    _ckpt(tmp_path / RUN / "checkpoints" / "last.pt", epoch=10)
+    assert plan_attempt(tmp_path, RUN, slurm_job_id="777", restart_count=0, adopt_job_id="555").action == "refuse"

@@ -80,7 +80,7 @@ GPU_NAME="$("$PY" -c 'import torch;print(torch.cuda.get_device_name(0))' 2>/dev/
 # ---- attempt plan ------------------------------------------------------------------
 mkdir -p "$OUT_ROOT"
 EXTEND_N="${S7_EXTEND_N_EPOCHS:-}"
-if [[ -n "$EXTEND_N" && "$RESTART" == "0" ]]; then
+if [[ -n "$EXTEND_N" && "$RESTART" == "0" && -z "${S7_ADOPT_JOB_ID:-}" ]]; then
   # Authorised continuation of a run that reached its initial tranche (never a plateau).
   PLAN="$("$PY" "$HELPER" plan-extend "$OUT_ROOT" "$RUN_ID" "$JOB_ID" "$RESTART" "$EXTEND_N")" || die 8 "planner crashed"
 else

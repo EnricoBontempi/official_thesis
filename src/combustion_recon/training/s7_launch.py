@@ -127,12 +127,38 @@ def plan_attempt(
     *,
     slurm_job_id: str,
     restart_count: int,
+    adopt_job_id: str | None = None,
 ) -> LaunchPlan:
-    """Decide fresh/resume/terminal for this attempt. Never deletes data."""
+    """Decide fresh/resume/terminal for this attempt. Never deletes data.
+
+    ``adopt_job_id`` (operational recovery only): a NEW job may continue the run of an
+    earlier job that was killed (preemption) and whose requeue did not continue it. It is
+    accepted only if the ledger shows that job as the LAST one to touch the run and its
+    last event is an ``attempt_end`` with rc != 0 (no later attempt of any job).
+    """
     out_root = Path(out_root)
     run_dir = out_root / run_id
-    prior = [r for r in read_ledger(out_root, run_id) if r.get("event") == "attempt_start"]
+    ledger = read_ledger(out_root, run_id)
+    prior = [r for r in ledger if r.get("event") == "attempt_start"]
     same_job = [r for r in prior if str(r.get("slurm_job_id")) == str(slurm_job_id)]
+    adopting = False
+    if adopt_job_id and not same_job and run_dir.exists():
+        events = [r for r in ledger if r.get("event") in {"attempt_start", "attempt_end", "refused"}]
+        last_ev = events[-1] if events else {}
+        adopted = [r for r in prior if str(r.get("slurm_job_id")) == str(adopt_job_id)]
+        ok = (
+            bool(adopted)
+            and last_ev.get("event") == "attempt_end"
+            and str(last_ev.get("slurm_job_id")) == str(adopt_job_id)
+            and str(last_ev.get("rc")) not in {"0", "None"}
+        )
+        if not ok:
+            return LaunchPlan(
+                "refuse",
+                f"cannot adopt job {adopt_job_id}: it is not the last job of the run or did not end with rc!=0",
+                str(run_dir),
+            )
+        same_job, adopting = adopted, True
 
     if not run_dir.exists():
         if prior and not same_job:
@@ -150,7 +176,7 @@ def plan_attempt(
             str(run_dir),
             details={"existing_entries": sorted(p.name for p in run_dir.iterdir())[:20]},
         )
-    if int(restart_count) <= 0:
+    if int(restart_count) <= 0 and not adopting:
         return LaunchPlan(
             "refuse",
             "run directory started by this job id but SLURM_RESTART_COUNT=0 (not a requeue)",
@@ -196,6 +222,11 @@ def plan_attempt(
             if summary_status == "stopped_wall_time"
             else "requeue after interruption; resuming from last complete epoch boundary"
         )
+        if adopting:
+            reason = (
+                f"adopted continuation of job {adopt_job_id} (killed, requeue did not continue the run); "
+                "resuming from last complete epoch boundary"
+            )
         return LaunchPlan(
             "resume",
             reason,
