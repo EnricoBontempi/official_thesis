@@ -3,6 +3,17 @@
 **Missione:** `mese3/04_thermal_fusion/`  
 **Stato:** approvata da Enrico il 26 novembre 2026 (America/New_York); pubblicazione autorizzata. Nessuna attività esecutiva avviata dalla pubblicazione.
 
+> **Decisioni sullo step 3 — approvate da Enrico il 28 novembre 2026**
+> (impostazione della proposta `proposta_osservazioni_termiche_opus.md`, commit `d027362`; revisione nella v2 dello stesso file)
+>
+> - **Scenario principale:** traversata con termocoppia nel gas, in una campagna separata dalla PIV, che produce un **profilo termico medio della condizione operativa**, usato come informazione aggiuntiva.
+> - **Alternativa di riserva:** statistiche termiche da **Raman/CARS**, conservata come alternativa documentata. Non si sviluppano ora due scenari completi in parallelo.
+> - **Target invariato:** la **temperatura istantanea**.
+> - **Nessun beneficio della fusione è assunto.** Un contributo nullo o negativo è un risultato ammissibile. Il modello di misura non si modifica per favorire le reti.
+> - **La campagna della 04** (training, matrice, budget, metodi di fusione) si progetta **solo dopo la conclusione e l'analisi dei risultati della missione 02**.
+>
+> L'approvazione riguarda la **famiglia sperimentale**. Non riguarda i parametri provvisori della proposta, né l'implementazione del generatore, né i training. Le verifiche ancora necessarie sono elencate nella proposta.
+
 ## Obiettivo
 
 Capire come viene misurata la temperatura negli esperimenti di combustione con accesso ottico, soprattutto quelli che utilizzano PIV: quali strumenti vengono impiegati, dove vengono posizionati, perché e quali dati producono.
