@@ -42,6 +42,15 @@ fi
 DIRTY="$(git status --porcelain | grep -v '^[?][?] \.git_commit$' || true)"
 [[ -z "$DIRTY" ]] || die 5 "checkout is not clean: $DIRTY"
 log "checkout ok sha=$SHA_HEAD"
+# Operational-repair snapshots differ from the training code only in launcher files. The training code identity recorded in
+# run_identity.json (and checked by the audit) stays the original SHA; the snapshot SHA is recorded in the ledger.
+TRAIN_SHA="$SHA_HEAD"
+if [[ -n "${S7_TRAIN_CODE_SHA:-}" && "$S7_TRAIN_CODE_SHA" != "$SHA_HEAD" ]]; then
+  "$PY" "$S7_TIP/scripts/engaging/s7_plan.py" code-identity "$S7_TRAIN_CODE_SHA" "$S7_TIP" > /dev/null \
+    || die 5 "snapshot $SHA_HEAD differs from training code $S7_TRAIN_CODE_SHA outside the launcher allow-list"
+  TRAIN_SHA="$S7_TRAIN_CODE_SHA"
+  log "training code identity $TRAIN_SHA (launcher snapshot $SHA_HEAD)"
+fi
 
 # ---- declared resources must be the ones actually granted ---------------------------
 if [[ "$MODE" == "campaign" ]]; then
@@ -134,7 +143,7 @@ if [[ "$ACTION" == "extend" ]]; then
 fi
 
 "$PY" "$HELPER" ledger "$OUT_ROOT" "$RUN_ID" event=attempt_start "slurm_job_id=$JOB_ID" "restart_count=$RESTART" \
-  "action=$ACTION" "node=$(hostname)" "gpu=$GPU_NAME" "git_sha=$SHA_HEAD" "mode=$MODE" \
+  "action=$ACTION" "node=$(hostname)" "gpu=$GPU_NAME" "git_sha=$SHA_HEAD" "training_code_sha=$TRAIN_SHA" "mode=$MODE" \
   "partition=${SLURM_JOB_PARTITION:-}" "account=${SLURM_JOB_ACCOUNT:-}" "qos=${SLURM_JOB_QOS:-}" "reason=$REASON" || die 8 "ledger write failed"
 
 # ---- training command ----------------------------------------------------------------
@@ -144,7 +153,7 @@ CMD=("$PY" scripts/16_train_sparse_scientific.py
   --mask-root "$MASKS"
   --expect-mask-manifest-sha256 "$EXPECT_MASK_FILE" --expect-mask-aggregate-sha256 "$EXPECT_MASK_AGG"
   --expect-stats-sha256 "$EXPECT_STATS" --expect-cache-aggregate-sha256 "$EXPECT_CACHE_AGG"
-  --out-root "$OUT_ROOT" --run-id "$RUN_ID" --device cuda --git-sha "$SHA_HEAD")
+  --out-root "$OUT_ROOT" --run-id "$RUN_ID" --device cuda --git-sha "$TRAIN_SHA")
 if [[ "$MODE" == "smoke" ]]; then
   # shellcheck disable=SC2206
   CMD+=(--smoke ${S7_SMOKE_ARGS:-})

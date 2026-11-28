@@ -15,9 +15,14 @@
 #SBATCH --requeue
 #SBATCH --open-mode=append
 set -uo pipefail
-IDX="${SLURM_ARRAY_TASK_ID:?}"
-IFS=':' read -r -a LIST <<< "${PIV_RUN_IDS:?}"
-RUN="${LIST[$IDX]:?}"
+# One run per job (PIV_RUN_ID) or, as in the original submission, array element -> PIV_RUN_IDS list.
+if [[ -n "${PIV_RUN_ID:-}" ]]; then
+  RUN="$PIV_RUN_ID"
+else
+  IDX="${SLURM_ARRAY_TASK_ID:?}"
+  IFS=':' read -r -a LIST <<< "${PIV_RUN_IDS:?}"
+  RUN="${LIST[$IDX]:?}"
+fi
 PY="${PY:-$HOME/envs/official_thesis/bin/python}"
 S="$(python3 - "$S7_OUT_ROOT/$RUN/summary.json" "$S7_OUT_ROOT/_ledger/$RUN.jsonl" "${SLURM_JOB_ID:-}" "${SLURM_RESTART_COUNT:-0}" "${S7_ADOPT_JOB_ID:-}" <<'PYS'
 import json, sys

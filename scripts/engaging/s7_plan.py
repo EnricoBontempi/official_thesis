@@ -100,6 +100,19 @@ def main(argv: list[str]) -> int:
         )
         print(plan.to_json())
         return 0
+    if cmd == "code-identity":
+        # code-identity <train_sha> <repo>: HEAD may differ from <train_sha> only in launcher/docs/test files.
+        import subprocess
+        allow = (
+            "scripts/engaging/", "tests/", "results/piv/campaign/", "mese3/",
+            "src/combustion_recon/training/s7_launch.py", "src/combustion_recon/training/piv_chain_guard.py",
+        )
+        names = subprocess.run(
+            ["git", "-C", argv[3], "diff", "--name-only", argv[2], "HEAD"], stdout=subprocess.PIPE, universal_newlines=True, check=True
+        ).stdout.split()
+        bad = [n for n in names if not n.startswith(allow)]
+        print(json.dumps({"train_sha": argv[2], "changed": len(names), "outside_allowlist": bad}))
+        return 1 if bad else 0
     if cmd == "preserve":
         prov = dict(kv.split("=", 1) for kv in argv[5:])
         man = preserve_tranche(Path(argv[2]) / argv[3], argv[4], prov)
