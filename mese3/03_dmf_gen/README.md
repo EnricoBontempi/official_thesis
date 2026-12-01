@@ -13,4 +13,4 @@ Il confronto deve usare le stesse osservazioni e gli stessi riferimenti dei meto
 
 ---
 
-Stato al 25 novembre 2026: testo descrittivo approvato, roadmap specifica ancora da costruire nella chat di brainstorming. Questo README non autorizza nuove esecuzioni. Per contesto e coordinamento: [indice delle missioni](../README.md).
+Stato al 1 dicembre 2026: approvata la [roadmap della missione 03](roadmap03dmfgen.md). Analizziamo prima il problema e i risultati della 02, poi quelli della 04; solo dopo decidiamo se progettare esperimenti DMF-Gen. Nessuna fase avviata con la pubblicazione del piano; i prompt saranno preparati nella chat. Nessun training o modifica del codice autorizzati dalla roadmap. Per contesto e coordinamento: [indice delle missioni](../README.md).
