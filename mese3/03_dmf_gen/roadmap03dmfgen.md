@@ -4,6 +4,8 @@
 
 **Aggiornamento al 1 dicembre 2026:** Fase 1 consegnata, in attesa di discussione: prima versione del report progressivo [analisi02_dmfgen.md](analisi02_dmfgen.md) (branch `mission03/dmfgen-analysis`). La Fase 2 non è avviata.
 
+**Aggiornamento al 1 dicembre 2026 (Fase 2):** passaggio alla Fase 2 autorizzato dall'incarico del coordinatore per l'agente 2 (analisi matematica e tecnica di DMF-Gen, U-Net e GLU sul problema 02), sulla base della consegna Fase 1 `552b71d`. **Fase 2 consegnata, in attesa di discussione:** Parti 3–4 e registro delle correzioni alla Fase 1 in [analisi02_dmfgen.md](analisi02_dmfgen.md), stesso branch. Solo lettura e documentazione; nessun training, inferenza, benchmark o accesso al cluster. Fase 3 e successive non avviate.
+
 **Sequenza approvata:** capire il problema 02 → studiare matematica e codice → completare il giudizio con i risultati 02 → analizzare il problema e i risultati 04 → decidere se e dove provare DMF-Gen → soltanto allora progettare gli eventuali esperimenti.
 
 ## 1. Scopo
@@ -152,7 +154,7 @@ Fino alla decisione finale: letture, analisi e documentazione negli incarichi as
 
 - [x] Struttura della roadmap discussa e approvata da Enrico.
 - [ ] Fase 1 — Ricognizione del problema e dei training 02, consegna e discussione. **Consegnata il 1 dicembre 2026, in attesa di discussione:** [analisi02_dmfgen.md](analisi02_dmfgen.md), Parte 1 e Parte 2.
-- [ ] Fase 2 — Analisi matematica e fattibilità preliminare 02, consegna e discussione.
+- [ ] Fase 2 — Analisi matematica e fattibilità preliminare 02, consegna e discussione. **Avviata su incarico del 1 dicembre 2026; consegnata il 1 dicembre 2026, in attesa di discussione:** [analisi02_dmfgen.md](analisi02_dmfgen.md), Parti 3 e 4.
 - [ ] Fase 3 — Giudizio completo sui risultati 02, consegna e discussione.
 - [ ] Fase 4 — Analisi e giudizio completo sulla 04, consegna e discussione.
 - [ ] Fase 5 — Decisione con Enrico; eventuale piano tecnico da discutere.
