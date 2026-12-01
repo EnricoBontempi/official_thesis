@@ -91,6 +91,9 @@ def main(argv: list[str]) -> int:
         plan = plan_attempt(
             Path(argv[2]), argv[3], slurm_job_id=argv[4], restart_count=int(argv[5]),
             adopt_job_id=os.environ.get("S7_ADOPT_JOB_ID") or None,
+            migrate_from_job_id=os.environ.get("S7_MIGRATE_FROM_JOB") or None,
+            migrate_run_id=os.environ.get("S7_MIGRATE_RUN_ID") or None,
+            current_partition=os.environ.get("SLURM_JOB_PARTITION") or None,
         )
         print(plan.to_json())
         return 0

@@ -128,6 +128,9 @@ def plan_attempt(
     slurm_job_id: str,
     restart_count: int,
     adopt_job_id: str | None = None,
+    migrate_from_job_id: str | None = None,
+    migrate_run_id: str | None = None,
+    current_partition: str | None = None,
 ) -> LaunchPlan:
     """Decide fresh/resume/terminal for this attempt. Never deletes data.
 
@@ -135,6 +138,11 @@ def plan_attempt(
     earlier job that was killed (preemption) and whose requeue did not continue it. It is
     accepted only if the ledger shows that job as the LAST one to touch the run and its
     last event is an ``attempt_end`` with rc != 0 (no later attempt of any job).
+
+    ``migrate_from_job_id`` + ``migrate_run_id`` (operational pool migration, one explicitly named run): same
+    last-job/rc!=0 conditions as adoption, plus (i) ``migrate_run_id`` must equal ``run_id``, (ii) the adopted
+    attempt must have run on a DIFFERENT partition than ``current_partition`` (a migration, not a duplicate on the
+    same pool). The scientific state is untouched: the run resumes from its own complete last.pt.
     """
     out_root = Path(out_root)
     run_dir = out_root / run_id
@@ -142,6 +150,27 @@ def plan_attempt(
     prior = [r for r in ledger if r.get("event") == "attempt_start"]
     same_job = [r for r in prior if str(r.get("slurm_job_id")) == str(slurm_job_id)]
     adopting = False
+    migrating = False
+    if migrate_from_job_id and not same_job and run_dir.exists():
+        events = [r for r in ledger if r.get("event") in {"attempt_start", "attempt_end", "refused"}]
+        last_ev = events[-1] if events else {}
+        adopted = [r for r in prior if str(r.get("slurm_job_id")) == str(migrate_from_job_id)]
+        problems = []
+        if migrate_run_id != run_id:
+            problems.append(f"migration authorised for run {migrate_run_id!r}, not {run_id!r}")
+        if not adopted:
+            problems.append(f"job {migrate_from_job_id} never started this run")
+        if not (
+            last_ev.get("event") == "attempt_end"
+            and str(last_ev.get("slurm_job_id")) == str(migrate_from_job_id)
+            and str(last_ev.get("rc")) not in {"0", "None"}
+        ):
+            problems.append("the migrated job is not the last one of the run or did not end with rc!=0")
+        if adopted and (not current_partition or adopted[-1].get("partition") == current_partition):
+            problems.append(f"same partition ({current_partition!r}): not a pool migration")
+        if problems:
+            return LaunchPlan("refuse", "cannot migrate: " + "; ".join(problems), str(run_dir))
+        same_job, adopting, migrating = adopted, True, True
     if adopt_job_id and not same_job and run_dir.exists():
         events = [r for r in ledger if r.get("event") in {"attempt_start", "attempt_end", "refused"}]
         last_ev = events[-1] if events else {}
@@ -222,7 +251,12 @@ def plan_attempt(
             if summary_status == "stopped_wall_time"
             else "requeue after interruption; resuming from last complete epoch boundary"
         )
-        if adopting:
+        if migrating:
+            reason = (
+                f"operational pool migration from job {migrate_from_job_id} "
+                f"({same_job[-1].get('partition')} -> {current_partition}); resuming from last complete epoch boundary"
+            )
+        elif adopting:
             reason = (
                 f"adopted continuation of job {adopt_job_id} (killed, requeue did not continue the run); "
                 "resuming from last complete epoch boundary"
@@ -232,7 +266,12 @@ def plan_attempt(
             reason,
             str(run_dir),
             resume_from=str(last),
-            details={**info, "orphan_tmp_quarantined": orphans},
+            details={
+                **info,
+                "orphan_tmp_quarantined": orphans,
+                **({"migration": {"from_job": str(migrate_from_job_id), "from_partition": same_job[-1].get("partition"),
+                                  "to_partition": current_partition}} if migrating else {}),
+            },
         )
 
     # No complete checkpoint: the previous attempt died before epoch 1 finished.

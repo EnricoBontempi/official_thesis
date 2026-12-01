@@ -100,6 +100,11 @@ REASON="$("$PY" -c 'import json,sys;print(json.loads(sys.argv[1])["reason"])' "$
 RESUME_FROM="$("$PY" -c 'import json,sys;print(json.loads(sys.argv[1])["resume_from"] or "")' "$PLAN")"
 log "plan action=$ACTION reason=\"$REASON\" resume_from=${RESUME_FROM:-none}"
 log "plan json $PLAN"
+if [[ -n "${S7_MIGRATE_FROM_JOB:-}" && "$ACTION" == "resume" && "$PLAN" == *'"migration"'* ]]; then
+  "$PY" "$HELPER" ledger "$OUT_ROOT" "$RUN_ID" event=run_migrated "slurm_job_id=$JOB_ID" "from_job_id=$S7_MIGRATE_FROM_JOB" \
+    "to_partition=${SLURM_JOB_PARTITION:-}" "to_account=${SLURM_JOB_ACCOUNT:-}" "to_qos=${SLURM_JOB_QOS:-}" \
+    "authorised_by=Enrico Bontempi" "scope=this run only; resume from own last.pt; scientific recipe unchanged" || die 8 "ledger write failed"
+fi
 case "$ACTION" in
   refuse)
     "$PY" "$HELPER" ledger "$OUT_ROOT" "$RUN_ID" event=refused "slurm_job_id=$JOB_ID" "restart_count=$RESTART" "reason=$REASON" || true

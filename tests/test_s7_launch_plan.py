@@ -224,3 +224,47 @@ def test_adoption_refused_when_adopted_job_ended_cleanly(tmp_path):
     ledger_append(tmp_path, RUN, {"event": "attempt_end", "slurm_job_id": "555", "rc": "0"})
     _ckpt(tmp_path / RUN / "checkpoints" / "last.pt", epoch=10)
     assert plan_attempt(tmp_path, RUN, slurm_job_id="777", restart_count=0, adopt_job_id="555").action == "refuse"
+
+
+# ---- operational pool migration of one explicitly named run ----
+def _preempted_run(root: Path, partition="mit_preemptable") -> None:
+    ledger_append(root, RUN, {"event": "attempt_start", "slurm_job_id": "418", "restart_count": 5, "partition": partition})
+    ledger_append(root, RUN, {"event": "signal", "slurm_job_id": "418"})
+    ledger_append(root, RUN, {"event": "attempt_end", "slurm_job_id": "418", "restart_count": "5", "rc": "143"})
+    _ckpt(root / RUN / "checkpoints" / "last.pt", epoch=552)
+
+
+def _mig(root, **kw):
+    a = dict(slurm_job_id="900", restart_count=0, migrate_from_job_id="418", migrate_run_id=RUN, current_partition="mit_normal_gpu")
+    a.update(kw)
+    return plan_attempt(root, RUN, **a)
+
+
+def test_migration_resumes_from_own_last_checkpoint_on_other_pool(tmp_path):
+    _preempted_run(tmp_path)
+    p = _mig(tmp_path)
+    assert p.action == "resume" and p.details["epoch"] == 552 and "pool migration" in p.reason
+    assert p.details["migration"]["from_partition"] == "mit_preemptable"
+    # no migration/adoption variables -> still refused
+    assert plan_attempt(tmp_path, RUN, slurm_job_id="900", restart_count=0).action == "refuse"
+
+
+@pytest.mark.parametrize("kw", [dict(migrate_run_id="OTHER-RUN"), dict(migrate_from_job_id="999"),
+                                dict(current_partition="mit_preemptable"), dict(current_partition=None)])
+def test_migration_is_scoped_and_refuses_otherwise(tmp_path, kw):
+    _preempted_run(tmp_path)
+    assert _mig(tmp_path, **kw).action == "refuse"
+
+
+def test_migration_refused_if_old_job_still_ran_or_ended_ok_or_later_job(tmp_path):
+    _preempted_run(tmp_path)
+    ledger_append(tmp_path, RUN, {"event": "attempt_start", "slurm_job_id": "418", "restart_count": 6, "partition": "mit_preemptable"})
+    assert _mig(tmp_path).action == "refuse"  # old job restarted: last event is an attempt_start
+
+
+def test_migrated_job_requeues_through_the_normal_resume_path(tmp_path):
+    _preempted_run(tmp_path)
+    ledger_append(tmp_path, RUN, {"event": "attempt_start", "slurm_job_id": "900", "restart_count": 0, "partition": "mit_normal_gpu"})
+    ledger_append(tmp_path, RUN, {"event": "attempt_end", "slurm_job_id": "900", "restart_count": 0, "rc": "0"})
+    p = plan_attempt(tmp_path, RUN, slurm_job_id="900", restart_count=1, migrate_from_job_id="418", migrate_run_id=RUN, current_partition="mit_normal_gpu")
+    assert p.action == "resume" and "migration" not in p.details
