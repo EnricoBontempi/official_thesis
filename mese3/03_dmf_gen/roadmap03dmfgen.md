@@ -2,6 +2,8 @@
 
 **Stato al 1 dicembre 2026:** roadmap approvata da Enrico nella chat della missione 03; pubblicazione del piano, nessuna fase operativa avviata con questa consegna. I prompt dei singoli incarichi saranno preparati successivamente, nella stessa chat.
 
+**Aggiornamento al 1 dicembre 2026:** Fase 1 consegnata, in attesa di discussione: prima versione del report progressivo [analisi02_dmfgen.md](analisi02_dmfgen.md) (branch `mission03/dmfgen-analysis`). La Fase 2 non è avviata.
+
 **Sequenza approvata:** capire il problema 02 → studiare matematica e codice → completare il giudizio con i risultati 02 → analizzare il problema e i risultati 04 → decidere se e dove provare DMF-Gen → soltanto allora progettare gli eventuali esperimenti.
 
 ## 1. Scopo
@@ -149,7 +151,7 @@ Fino alla decisione finale: letture, analisi e documentazione negli incarichi as
 ## 10. Avanzamento
 
 - [x] Struttura della roadmap discussa e approvata da Enrico.
-- [ ] Fase 1 — Ricognizione del problema e dei training 02, consegna e discussione.
+- [ ] Fase 1 — Ricognizione del problema e dei training 02, consegna e discussione. **Consegnata il 1 dicembre 2026, in attesa di discussione:** [analisi02_dmfgen.md](analisi02_dmfgen.md), Parte 1 e Parte 2.
 - [ ] Fase 2 — Analisi matematica e fattibilità preliminare 02, consegna e discussione.
 - [ ] Fase 3 — Giudizio completo sui risultati 02, consegna e discussione.
 - [ ] Fase 4 — Analisi e giudizio completo sulla 04, consegna e discussione.
