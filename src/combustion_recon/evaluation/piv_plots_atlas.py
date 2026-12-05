@@ -179,7 +179,7 @@ def _atlas_distributions_and_paired(agg: Mapping[str, Any], out: Path) -> list[P
         # U-Net vs GLU paired scatter
         fam_pairs = [k for k in sorted(pr["pair_kind"].unique()) if k.startswith("U-Net_vs_GLU:")]
         if fam_pairs:
-            fig, axes = plt.subplots(1, len(fam_pairs), figsize=(4.2 * len(fam_pairs), 3.8), squeeze=False)
+            fig, axes = plt.subplots(1, len(fam_pairs), figsize=(4.2 * len(fam_pairs), 4.0), squeeze=False, constrained_layout=True)
             for ax, pk in zip(axes[0], fam_pairs):
                 g = pr[pr["pair_kind"] == pk]
                 lo = float(min(g["rmse_left_K"].min(), g["rmse_right_K"].min())) * 0.95
@@ -190,7 +190,7 @@ def _atlas_distributions_and_paired(agg: Mapping[str, Any], out: Path) -> list[P
                 ax.set_xlabel("GLU RMSE (K)")
                 ax.set_ylabel("U-Net RMSE (K)")
                 ax.set_title(f"{pk.split(':', 1)[1]}\nmediana (U-Net − GLU) = {g['delta_K'].median():+.2f} K", fontsize=8.8)
-            fig.suptitle(f"Atlante 02c — Confronto appaiato frame-per-frame: U-Net vs GLU ({ROLE_LABEL.get(role, role)})", fontsize=10.5, fontweight="bold")
+            fig.suptitle(f"Atlante 02c — Confronto appaiato frame-per-frame: U-Net vs GLU ({ROLE_LABEL.get(role, role)})", y=1.05, fontsize=10.5, fontweight="bold")
             produced.append(_save(fig, out / "atlas_paired_frame_scatter_unet_vs_glu.png"))
 
     return produced
@@ -228,9 +228,9 @@ def _atlas_condition_and_region(agg: Mapping[str, Any], out: Path) -> list[Path]
                 ax.set_title(f"{cond.replace('.h5', '')}{vt}", fontsize=9)
                 ax.set_xticks(range(len(cells)))
                 ax.set_xticklabels(cells, rotation=22, ha="right", fontsize=7.5)
-            axes[0][0].set_ylabel("RMSE per condizione (K, best)")
+            axes[0][0].set_ylabel("RMSE per condizione (K, best)\n(barre = ±1 std fra seed, dopo media repliche)")
             axes[0][0].legend(fontsize=8)
-            fig.suptitle("Atlante 03a — Accuratezza per singola condizione VAL123", fontsize=10.5, fontweight="bold")
+            fig.suptitle("Atlante 03a — Accuratezza per singola condizione VAL123 (dispersione fra training seed)", fontsize=10.5, fontweight="bold")
             produced.append(_save(fig, out / "atlas_rmse_by_condition_val.png"))
 
         # seen220 vs v_ref / sigma_u
@@ -258,9 +258,9 @@ def _atlas_condition_and_region(agg: Mapping[str, Any], out: Path) -> list[Path]
             for (fam, cell), g in sub.groupby(["family", "train_cell"]):
                 mk = {"IDEAL-A": "o", "PIV-A": "s", "IDEAL-B": "^", "PIV-B": "D"}.get(cell, "x")
                 ax.scatter(g["centered_rmse_K"], g["abs_bias_K"], color=FAM_COLOR.get(fam, "#444"), marker=mk, s=38, alpha=0.85, label=f"{FAM_LABEL.get(fam, fam)} {cell}")
-            ax.set_xlabel("RMSE centrata (pattern error, K)")
-            ax.set_ylabel("|Bias| medio firmato (K)")
-            ax.set_title(f"Atlante 03c — Decomposizione RMSE² = Bias² + RMSE_centrata² ({ROLE_LABEL.get(role, role)})", loc="left", fontweight="bold")
+            ax.set_xlabel("RMSE centrata media per frame (centered_rmse_K, K)")
+            ax.set_ylabel("Media di |Bias per frame| (abs_bias_K, K)")
+            ax.set_title(f"Atlante 03c — |Bias| medio per frame vs RMSE centrata ({ROLE_LABEL.get(role, role)}; identità RMSE²=Bias²+cRMSE² per singolo frame)", loc="left", fontsize=9.2, fontweight="bold")
             ax.legend(fontsize=7.5, ncol=2)
             produced.append(_save(fig, out / "atlas_region_and_bias_breakdown.png"))
 
@@ -327,7 +327,7 @@ def _atlas_spatial_and_seed_var(audit: Mapping[str, Any], out: Path) -> list[Pat
     for j in range(len(keys), nrows * ncols):
         axes[j // ncols, j % ncols].set_axis_off()
     if im is not None:
-        fig.colorbar(im, ax=axes, shrink=0.82, label="Errore medio firmato pred − vera (K)")
+        fig.colorbar(im, ax=axes, shrink=0.82, label=f"Errore medio firmato pred − vera (K; saturato a ±p98 = ±{elim:.0f} K)")
     fig.suptitle(f"Atlante 04a — Mappe dell'errore medio spaziale ({ROLE_LABEL.get(role, role)}, best, scala comune)", fontsize=10.5, fontweight="bold")
     produced.append(_save(fig, out / "atlas_spatial_mean_error_maps.png"))
 
@@ -343,7 +343,7 @@ def _atlas_spatial_and_seed_var(audit: Mapping[str, Any], out: Path) -> list[Pat
     for j in range(len(keys), nrows * ncols):
         axes[j // ncols, j % ncols].set_axis_off()
     if im is not None:
-        fig.colorbar(im, ax=axes, shrink=0.82, label="RMSE spaziale locale (K)")
+        fig.colorbar(im, ax=axes, shrink=0.82, label=f"RMSE spaziale locale (K; saturata a p98 = {rmax:.0f} K)")
     fig.suptitle(f"Atlante 04b — Mappe della RMSE spaziale ({ROLE_LABEL.get(role, role)}, best, scala comune)", fontsize=10.5, fontweight="bold")
     produced.append(_save(fig, out / "atlas_spatial_rmse_maps.png"))
 
@@ -363,8 +363,8 @@ def _atlas_spatial_and_seed_var(audit: Mapping[str, Any], out: Path) -> list[Pat
         for j in range(len(multi_keys), nr2 * nc2):
             axes[j // nc2, j % nc2].set_axis_off()
         if im is not None:
-            fig.colorbar(im, ax=axes, shrink=0.82, label="Deviazione standard fra seed della RMSE spaziale (K)")
-        fig.suptitle(f"Atlante 04c — Variabilità spaziale fra seed ({ROLE_LABEL.get(role, role)}, best, scala comune)", fontsize=10.5, fontweight="bold")
+            fig.colorbar(im, ax=axes, shrink=0.82, label=f"Std fra seed delle mappe di RMSE (K; non std di T; sat. p98 = {smax:.0f} K)")
+        fig.suptitle(f"Atlante 04c — Variabilità fra seed delle mappe RMSE spaziali ({ROLE_LABEL.get(role, role)}, best)", fontsize=10.5, fontweight="bold")
         produced.append(_save(fig, out / "atlas_spatial_interseed_variability.png"))
 
     return produced
@@ -414,10 +414,12 @@ def _atlas_transfer_and_coverage(agg: Mapping[str, Any], out: Path) -> list[Path
             ax.set_yticks(range(len(tcells))); ax.set_yticklabels(tcells, fontsize=8)
             ax.set_title(f"{FAM_LABEL.get(fam, fam)} — {ROLE_LABEL.get(role, role)}", loc="left")
             ax.grid(False)
+            is_rev = cmap.endswith("_r")
             for ri in range(len(tcells)):
                 for cj in range(len(ecfgs)):
                     if math.isfinite(M[ri, cj]):
-                        ax.text(cj, ri, f"{M[ri, cj]:.2f}", ha="center", va="center", fontsize=7, color="white" if M[ri, cj] < 0.5 * (vmin + vmax) else "#111")
+                        dark_bg = (M[ri, cj] > 0.5 * (vmin + vmax)) if is_rev else (M[ri, cj] < 0.5 * (vmin + vmax))
+                        ax.text(cj, ri, f"{M[ri, cj]:.2f}", ha="center", va="center", fontsize=7, color="white" if dark_bg else "#111")
         if im is not None:
             fig.colorbar(im, ax=axes, shrink=0.82, label=cbar)
         fig.suptitle(f"Atlante 05 — {title}", fontsize=10.5, fontweight="bold")
@@ -442,7 +444,7 @@ def _atlas_transfer_and_coverage(agg: Mapping[str, Any], out: Path) -> list[Path
             ax.legend(fontsize=8)
             produced.append(_save(fig, out / "atlas_coverage_distance_profiles.png"))
 
-    # SENS-REJ node-level comparison (flag vs sub, iso vs clu)
+    # SENS-REJ node-level comparison (flag vs sub, iso vs clu) — strictly separated by family!
     if not rej_df.empty:
         sub = rej_df[rej_df["checkpoint_kind"] == "best"]
         role = "val_eval" if "val_eval" in set(sub["role"]) else str(sub["role"].iloc[0])
@@ -451,26 +453,33 @@ def _atlas_transfer_and_coverage(agg: Mapping[str, Any], out: Path) -> list[Path
             piv_a = sub[sub["train_cell"] == "PIV-A"]
             if not piv_a.empty:
                 sub = piv_a
+            fams = _ordered(sub["family"].unique(), ("sparse_unet", "adapted_glu"))
             ecfgs = sorted(sub["eval_config"].unique())
-            fig, ax = plt.subplots(figsize=(8.2, 4.0))
+            fig, axes = plt.subplots(1, len(fams), figsize=(6.2 * len(fams), 4.2), sharey=True, squeeze=False, constrained_layout=True)
             x = np.arange(len(ecfgs))
             w = 0.25
-            for col_i, (cname, lbl, c) in enumerate(
-                (
-                    ("nonrej_valid_rmse_K", "Nodi validi non rigettati", "#2e8b57"),
-                    ("rej_nodes_rmse_K", "Nodi rigettati (flag o sub)", "#c0392b"),
-                    ("rmse_K", "Campo completo", "#1b6ca8"),
-                )
-            ):
-                if cname not in sub.columns:
-                    continue
-                ys = [float(sub[sub["eval_config"] == e][cname].mean()) for e in ecfgs]
-                ax.bar(x + (col_i - 1) * w, ys, width=w, color=c, alpha=0.85, label=lbl)
-            ax.set_xticks(x)
-            ax.set_xticklabels(ecfgs, rotation=18, ha="right", fontsize=8)
-            ax.set_ylabel("RMSE (K)")
-            ax.set_title(f"Atlante 05e — SENS-REJ (non calibrata): errore sui nodi rigettati/sostituiti ({ROLE_LABEL.get(role, role)})", loc="left", fontweight="bold")
-            ax.legend(fontsize=8)
+            for fi, fam in enumerate(fams):
+                ax = axes[0, fi]
+                sf = sub[sub["family"] == fam]
+                for col_i, (cname, lbl, c) in enumerate(
+                    (
+                        ("nonrej_valid_rmse_K", "Nodi validi non rigettati", "#2e8b57"),
+                        ("rej_nodes_rmse_K", "Nodi rigettati (flag o sub)", "#c0392b"),
+                        ("rmse_K", "Campo completo", "#1b6ca8"),
+                    )
+                ):
+                    if cname not in sf.columns:
+                        continue
+                    ys = [float(sf[sf["eval_config"] == e][cname].mean()) if (sf["eval_config"] == e).any() else np.nan for e in ecfgs]
+                    ax.bar(x + (col_i - 1) * w, ys, width=w, color=c, alpha=0.85, label=lbl if fi == 0 else None)
+                ax.set_xticks(x)
+                ax.set_xticklabels(ecfgs, rotation=22, ha="right", fontsize=7.8)
+                ax.set_title(f"{FAM_LABEL.get(fam, fam)} (PIV-A, {ROLE_LABEL.get(role, role)})", loc="left", fontweight="bold")
+            axes[0, 0].set_ylabel("RMSE (K)")
+            handles, labels = axes[0, 0].get_legend_handles_labels()
+            if handles:
+                fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.04))
+            fig.suptitle(f"Atlante 05e — SENS-REJ (non calibrata): errore per famiglia su nodi rigettati/sostituiti ({ROLE_LABEL.get(role, role)})", y=1.09, fontsize=10.5, fontweight="bold")
             produced.append(_save(fig, out / "atlas_rej_flag_vs_sub_nodes.png"))
 
     return produced
@@ -551,7 +560,7 @@ def _render_case_card(
     axes[0, 0].set_xticks([]); axes[0, 0].set_yticks([])
     for rr in range(1, nrows):
         axes[rr, 0].axis("off")
-    axes[1, 0].text(0.5, 0.5, f"{title_prefix}\n{role}, rep 0\nScale comuni:\nT ∈ [{tmin:.0f},{tmax:.0f}] K\nErr ∈ [±{elim:.0f}] K", ha="center", va="center", fontsize=7.5)
+    axes[1, 0].text(0.5, 0.5, f"{title_prefix}\n{role}, rep 0\nScale comuni:\nT ∈ [{tmin:.0f},{tmax:.0f}] K\nErr sat. p99: [±{elim:.0f}] K", ha="center", va="center", fontsize=7.5)
 
     im_e = None
     im_s = None
@@ -579,9 +588,9 @@ def _render_case_card(
 
     fig.colorbar(im_t, ax=axes[0, :], shrink=0.82, label="T (K)")
     if im_e is not None:
-        fig.colorbar(im_e, ax=axes[1, 1:], shrink=0.82, label="Errore (K)")
+        fig.colorbar(im_e, ax=axes[1, 1:], shrink=0.82, label=f"Errore (K; saturato ±p99 = ±{elim:.0f} K)")
     if im_s is not None:
-        fig.colorbar(im_s, ax=axes[2, 1:], shrink=0.82, label="Std fra seed (K)")
+        fig.colorbar(im_s, ax=axes[2, 1:], shrink=0.82, label=f"Std T pred fra seed (K; sat. p98 = {smax:.0f} K)")
     fig.suptitle(f"Atlante 06 — {title_prefix}: {condition.replace('.h5', '')} frame {frame_index} ({role}, scale comuni)", fontsize=10, fontweight="bold")
     return _save(fig, out_path)
 
@@ -686,26 +695,33 @@ def _atlas_compute_and_status(audit: Mapping[str, Any], accounting: Mapping[str,
         ax.set_title("Atlante 07a — Stato dei run (plateau / budget_exhausted / incomplete / failed / missing)", loc="left", fontweight="bold")
         produced.append(_save(fig, out / "atlas_run_status_matrix.png"))
 
-    # 07b: GPU-hours & preemptions from sacct/ledgers
+    # 07b: GPU-hours & preemptions strictly from reconciled sacct -D (never fallback to single-attempt elapsed_s)
     by_run: pd.DataFrame = accounting.get("by_run", pd.DataFrame())
-    if not by_run.empty and (by_run["sacct_gpu_h"].notna().any() or by_run["train_summary_elapsed_s"].notna().any()):
-        use_sacct = by_run["sacct_gpu_h"].notna().any()
-        vals = by_run["sacct_gpu_h"] if use_sacct else (by_run["train_summary_elapsed_s"] / 3600.0)
-        ylabel = "GPU-ore misurate (sacct -D)" if use_sacct else "Ore wall-time da summary.json"
-        fig, ax = plt.subplots(figsize=(max(7.2, 0.35 * len(by_run) + 2.0), 4.2))
-        colors = [FAM_COLOR.get(f, "#555") for f in by_run["family"]]
-        bars = ax.bar(range(len(by_run)), vals.fillna(0.0), color=colors, alpha=0.85)
-        for idx, (_, r) in enumerate(by_run.iterrows()):
+    if not by_run.empty and "sacct_gpu_h" in by_run.columns and by_run["sacct_gpu_h"].notna().any():
+        br = by_run.sort_values(["group", "family", "train_cell", "model_seed"]).reset_index(drop=True)
+        tr_vals = br["sacct_train_gpu_h"].fillna(0.0) if "sacct_train_gpu_h" in br.columns else br["sacct_gpu_h"].fillna(0.0)
+        ex_vals = br["sacct_extend_gpu_h"].fillna(0.0) if "sacct_extend_gpu_h" in br.columns else pd.Series(0.0, index=br.index)
+        ev_vals = br["sacct_eval_gpu_h"].fillna(0.0) if "sacct_eval_gpu_h" in br.columns else pd.Series(0.0, index=br.index)
+        tot_vals = tr_vals + ex_vals + ev_vals
+
+        fig, ax = plt.subplots(figsize=(max(9.0, 0.36 * len(br) + 2.0), 4.6))
+        x = np.arange(len(br))
+        colors = [FAM_COLOR.get(f, "#555") for f in br["family"]]
+        bars_tr = ax.bar(x, tr_vals, color=colors, alpha=0.88, label="Training (incl. migrazione)")
+        ax.bar(x, ex_vals, bottom=tr_vals, color="#f39c12", alpha=0.90, label="Estensione 1000→1200")
+        ax.bar(x, ev_vals, bottom=tr_vals + ex_vals, color="#7f8c8d", alpha=0.80, label="Valutazione (best+last)")
+        for idx, (_, r) in enumerate(br.iterrows()):
             if bool(r["budget_exhausted"]):
-                bars[idx].set_hatch("//")
-                bars[idx].set_edgecolor("#111")
-            pre = r.get("sacct_preemptions") if use_sacct else r.get("ledger_signals")
+                bars_tr[idx].set_hatch("//")
+                bars_tr[idx].set_edgecolor("#111")
+            pre = r.get("sacct_preemptions")
             if pd.notna(pre) and int(pre) > 0:
-                ax.text(idx, float(vals.iloc[idx]) + 0.05, f"P:{int(pre)}", ha="center", va="bottom", fontsize=6.5, color="#c0392b")
-        ax.set_xticks(range(len(by_run)))
-        ax.set_xticklabels(by_run["run_id"], rotation=45, ha="right", fontsize=7)
-        ax.set_ylabel(ylabel)
-        ax.set_title("Atlante 07b — Costi di calcolo per run (tratteggio = budget_exhausted; P:n = preemption)", loc="left", fontweight="bold")
+                ax.text(idx, float(tot_vals.iloc[idx]) + 0.8, f"P:{int(pre)}", ha="center", va="bottom", fontsize=6.8, color="#c0392b", fontweight="bold")
+        ax.set_xticks(x)
+        ax.set_xticklabels(br["run_id"], rotation=45, ha="right", fontsize=7.2)
+        ax.set_ylabel("GPU-ore totali riconciliate (sacct -D)")
+        ax.set_title("Atlante 07b — Costi GPU-h totali per run da sacct -D (tratteggio = budget_exhausted; P:n = preemption)", loc="left", fontweight="bold")
+        ax.legend(fontsize=8, loc="upper right")
         produced.append(_save(fig, out / "atlas_compute_gpu_hours_and_preemptions.png"))
 
     # 07c: Eval wall-time by config

@@ -45,16 +45,18 @@ def _infer_phase(job_name: str, phase_map: Mapping[str, str] | None = None) -> s
     if phase_map and job_name in phase_map:
         return str(phase_map[job_name])
     jn = (job_name or "").lower()
-    if "prof" in jn or "smoke" in jn:
-        return "F2.7 / smoke (GPU)"
+    if "guard" in jn or "launch" in jn or "freeze" in jn or "post" in jn or "agg" in jn or "atlas" in jn:
+        return "Orchestration, guards & post-processing (CPU)"
+    if "prof" in jn or "smoke" in jn or "xcheck" in jn:
+        return "F2.7 profiling & smoke (GPU/CPU)"
+    if "phase3" in jn:
+        return "Phase 3 existing checkpoints (GPU)"
     if "train" in jn:
         return "Phase 4 training (GPU)"
     if "ext" in jn:
         return "Phase 4 continuation 1000->1200 (GPU)"
     if "eval" in jn:
-        return "Evaluation (GPU)"
-    if "freeze" in jn or "post" in jn or "agg" in jn or "atlas" in jn:
-        return "Post-processing (CPU)"
+        return "Phase 4 evaluation (GPU)"
     return "other"
 
 
@@ -64,6 +66,7 @@ def parse_sacct_psv(
     job_run_map: Mapping[str, str] | None = None,
     array_run_map: Mapping[str, list[str]] | None = None,
     phase_map: Mapping[str, str] | None = None,
+    job_name_prefixes: tuple[str, ...] | list[str] | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Parse a ``sacct -D -P`` pipe-separated file into job-attempt and phase tables."""
     p = Path(sacct_path)
@@ -74,6 +77,9 @@ def parse_sacct_psv(
         rows = list(csv.DictReader(f, delimiter="|"))
 
     jobs = [r for r in rows if "." not in str(r.get("JobID", ""))]
+    if job_name_prefixes:
+        pfx = tuple(str(x) for x in job_name_prefixes)
+        jobs = [r for r in jobs if str(r.get("JobName", "")).startswith(pfx)]
     steps = {str(r.get("JobID", "")): r for r in rows if str(r.get("JobID", "")).endswith(".batch")}
 
     out_jobs: list[dict[str, Any]] = []
@@ -86,6 +92,7 @@ def parse_sacct_psv(
         ng = _parse_n_gpu(tres)
         ncpu = _parse_n_cpu(tres, str(r.get("AllocCPUS") or ""))
 
+        jname = str(r.get("JobName", ""))
         run_id = ""
         if job_run_map and base in job_run_map:
             run_id = str(job_run_map[base])
@@ -93,18 +100,22 @@ def parse_sacct_psv(
             lst = array_run_map[arr]
             if int(task) < len(lst):
                 run_id = str(lst[int(task)])
-        elif array_run_map and str(r.get("JobName", "")) in array_run_map and task.isdigit():
-            lst = array_run_map[str(r.get("JobName", ""))]
+        elif array_run_map and jname in array_run_map and task.isdigit():
+            lst = array_run_map[jname]
             if int(task) < len(lst):
                 run_id = str(lst[int(task)])
+        if not run_id:
+            m_rid = re.search(r"(PIV-T\d+-[a-z0-9-]+)", jname)
+            if m_rid:
+                run_id = m_rid.group(1)
 
         out_jobs.append(
             {
                 "job_id": base,
                 "array_id": arr,
                 "task": task,
-                "job_name": str(r.get("JobName", "")),
-                "phase": _infer_phase(str(r.get("JobName", "")), phase_map=phase_map),
+                "job_name": jname,
+                "phase": _infer_phase(jname, phase_map=phase_map),
                 "run_id": run_id,
                 "partition": str(r.get("Partition", "")),
                 "qos": str(r.get("QOS", "")),
@@ -138,6 +149,7 @@ def parse_sacct_psv(
             "records": 0,
             "completed": 0,
             "preempted": 0,
+            "requeued": 0,
             "failed_or_cancelled": 0,
             "other_states": 0,
             "gpu_s": 0,
@@ -153,6 +165,8 @@ def parse_sacct_psv(
             d["completed"] += 1
         elif st == "PREEMPTED":
             d["preempted"] += 1
+        elif st == "REQUEUED":
+            d["requeued"] += 1
         elif st in ("FAILED", "CANCELLED", "TIMEOUT", "OUT_OF_MEMORY", "NODE_FAIL"):
             d["failed_or_cancelled"] += 1
         else:
@@ -190,6 +204,7 @@ def collect_compute_accounting(
             job_run_map=acc_cfg.get("job_run_map"),
             array_run_map=acc_cfg.get("array_run_map"),
             phase_map=acc_cfg.get("phase_map"),
+            job_name_prefixes=acc_cfg.get("job_name_prefixes"),
         )
 
     # Collect per-run eval wall times from setting_costs.csv
@@ -224,9 +239,19 @@ def collect_compute_accounting(
                 pass
 
         sub_j = jobs_df[jobs_df["run_id"] == rid] if (not jobs_df.empty and "run_id" in jobs_df.columns) else pd.DataFrame()
-        sacct_gpu_h = float(sub_j["gpu_h"].sum()) if not sub_j.empty else float("nan")
-        sacct_attempts = int(len(sub_j)) if not sub_j.empty else None
-        sacct_preempts = int((sub_j["state"] == "PREEMPTED").sum()) if not sub_j.empty else None
+        sub_tr = sub_j[sub_j["phase"] == "Phase 4 training (GPU)"] if not sub_j.empty else pd.DataFrame()
+        sub_ex = sub_j[sub_j["phase"] == "Phase 4 continuation 1000->1200 (GPU)"] if not sub_j.empty else pd.DataFrame()
+        sub_ev = sub_j[sub_j["phase"] == "Phase 4 evaluation (GPU)"] if not sub_j.empty else pd.DataFrame()
+        sub_tr_ex = pd.concat([sub_tr, sub_ex], ignore_index=True) if (not sub_tr.empty or not sub_ex.empty) else pd.DataFrame()
+
+        sacct_train_gpu_h = float(sub_tr["gpu_h"].sum()) if not sub_tr.empty else float("nan")
+        sacct_ext_gpu_h = float(sub_ex["gpu_h"].sum()) if not sub_ex.empty else 0.0 if not sub_j.empty else float("nan")
+        sacct_eval_gpu_h = float(sub_ev["gpu_h"].sum()) if not sub_ev.empty else float("nan")
+        sacct_gpu_h = float(sub_tr_ex["gpu_h"].sum()) if not sub_tr_ex.empty else float("nan")
+        sacct_total_gpu_h = float(sub_j["gpu_h"].sum()) if not sub_j.empty else float("nan")
+        sacct_attempts = int(len(sub_tr_ex)) if not sub_tr_ex.empty else None
+        sacct_preempts = int((sub_tr_ex["state"].str.split().str[0] == "PREEMPTED").sum()) if not sub_tr_ex.empty else None
+        sacct_requeues = int((sub_tr_ex["state"].str.split().str[0] == "REQUEUED").sum()) if not sub_tr_ex.empty else None
 
         sub_e = eval_costs_df[eval_costs_df["run_id"] == rid] if (not eval_costs_df.empty and "run_id" in eval_costs_df.columns) else pd.DataFrame()
         eval_wall_s = float(sub_e["wall_s"].sum()) if not sub_e.empty else float("nan")
@@ -242,10 +267,15 @@ def collect_compute_accounting(
                 "budget_exhausted": bool(r["budget_exhausted"]),
                 "epochs_completed": r["epochs_completed"],
                 "best_val_epoch": r["best_val_epoch"],
-                "train_summary_elapsed_s": t_elapsed_s,
+                "train_summary_last_attempt_elapsed_s": t_elapsed_s,
+                "sacct_train_gpu_h": sacct_train_gpu_h,
+                "sacct_extend_gpu_h": sacct_ext_gpu_h,
                 "sacct_gpu_h": sacct_gpu_h,
+                "sacct_eval_gpu_h": sacct_eval_gpu_h,
+                "sacct_total_gpu_h": sacct_total_gpu_h,
                 "sacct_attempts": sacct_attempts,
                 "sacct_preemptions": sacct_preempts,
+                "sacct_requeues": sacct_requeues,
                 "ledger_attempts": r["ledger_attempts"],
                 "ledger_extension": r["ledger_extension"],
                 "ledger_signals": r["ledger_signals"],

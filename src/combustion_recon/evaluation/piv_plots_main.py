@@ -137,7 +137,7 @@ def _plot_m1_campaign_overview(per_run: pd.DataFrame, dest: Path) -> Path | None
 
 
 def _plot_m2_confirmatory_contrasts(contrasts: pd.DataFrame, dest: Path) -> Path | None:
-    """figM2: Confirmatory paired contrasts vs control inter-seed std band."""
+    """figM2: Confirmatory paired contrasts split into metrological/coverage vs OOD geometric transfer."""
     if contrasts.empty:
         return None
     sub = contrasts[contrasts["checkpoint_kind"] == "best"].copy()
@@ -145,55 +145,95 @@ def _plot_m2_confirmatory_contrasts(contrasts: pd.DataFrame, dest: Path) -> Path
         return None
     role = "val_eval" if "val_eval" in set(sub["role"]) else str(sub["role"].iloc[0])
     sub = sub[sub["role"] == role]
-    cids = list(dict.fromkeys(sub["contrast_id"]))
+    all_cids = list(dict.fromkeys(sub["contrast_id"]))
     fams = _ordered(sub["family"].unique(), ("sparse_unet", "adapted_glu"))
 
-    fig, ax = plt.subplots(figsize=(9.5, max(4.2, 0.52 * len(cids) + 1.4)))
-    y_pos = np.arange(len(cids))
-    ax.axvline(0.0, color="#222", lw=1.0, ls="--", zorder=1)
+    # Split small/medium metrological & coverage contrasts vs large OOD geometric transfer (C8-C11)
+    ood_cids = [c for c in all_cids if c.split("_", 1)[0] in ("C8", "C9", "C10", "C11")]
+    main_cids = [c for c in all_cids if c not in ood_cids]
+    panels = [("Effetti metrologici, copertura e bordo (C1–C7, C12)", main_cids)]
+    if ood_cids:
+        panels.append(("Fallimenti fuori distribuzione — cambio geometria (C8–C11)", ood_cids))
 
-    for fi, fam in enumerate(fams):
-        col = FAM_COLOR.get(fam, "#444")
-        off = (-0.16 + 0.32 * fi) if len(fams) > 1 else 0.0
-        for yi, cid in enumerate(cids):
-            hit = sub[(sub["contrast_id"] == cid) & (sub["family"] == fam)]
-            if hit.empty:
-                continue
-            r = hit.iloc[0]
-            y = yi + off
-            mu = float(r["delta_rmse_mean_K"])
-            lo = float(r["delta_rmse_min_K"])
-            hi = float(r["delta_rmse_max_K"])
-            ctrl_sd = float(r["control_B_seed_std_K"]) if pd.notna(r["control_B_seed_std_K"]) else float("nan")
-            if math.isfinite(ctrl_sd) and ctrl_sd > 0:
-                ax.barh(y, 2 * ctrl_sd, left=-ctrl_sd, height=0.22, color=col, alpha=0.14, zorder=1)
-            ax.plot([lo, hi], [y, y], color=col, lw=1.8, zorder=3)
-            mk = "s" if bool(r["exceeds_control_seed_std"]) else "o"
-            ax.scatter(
-                [mu],
-                [y],
-                color=col,
-                marker=mk,
-                s=44,
-                zorder=4,
-                label=FAM_LABEL.get(fam, fam) if yi == 0 else None,
-            )
-            ax.text(hi + 0.15, y, f"{mu:+.2f} K", va="center", ha="left", fontsize=7.5, color=col)
+    fig, axes = plt.subplots(
+        1,
+        len(panels),
+        figsize=(6.8 * len(panels), max(4.6, 0.56 * max(len(p[1]) for p in panels) + 1.4)),
+        squeeze=False,
+        constrained_layout=True,
+    )
+    for pi, (ptitle, cids) in enumerate(panels):
+        ax = axes[0, pi]
+        y_pos = np.arange(len(cids))
+        ax.axvline(0.0, color="#222", lw=1.0, ls="--", zorder=1)
+        x_vals = [0.0]
+        for fi, fam in enumerate(fams):
+            col = FAM_COLOR.get(fam, "#444")
+            off = (-0.17 + 0.34 * fi) if len(fams) > 1 else 0.0
+            for yi, cid in enumerate(cids):
+                hit = sub[(sub["contrast_id"] == cid) & (sub["family"] == fam)]
+                if hit.empty:
+                    continue
+                r = hit.iloc[0]
+                y = yi + off
+                mu = float(r["delta_rmse_mean_K"])
+                lo = float(r["delta_rmse_min_K"])
+                hi = float(r["delta_rmse_max_K"])
+                ctrl_sd = float(r["control_B_seed_std_K"]) if pd.notna(r["control_B_seed_std_K"]) else float("nan")
+                x_vals.extend([lo, hi])
+                if math.isfinite(ctrl_sd) and ctrl_sd > 0:
+                    ax.barh(y, 2 * ctrl_sd, left=-ctrl_sd, height=0.22, color=col, alpha=0.14, zorder=1)
+                    x_vals.extend([-ctrl_sd, ctrl_sd])
+                ax.plot([lo, hi], [y, y], color=col, lw=1.8, zorder=3)
+                mk = "s" if bool(r["exceeds_control_seed_std"]) else "o"
+                ax.scatter(
+                    [mu],
+                    [y],
+                    color=col,
+                    marker=mk,
+                    s=40,
+                    zorder=4,
+                    label=FAM_LABEL.get(fam, fam) if (yi == 0 and pi == 0) else None,
+                )
+        # Set generous x limits so value annotations never overlap markers
+        xmin, xmax = min(x_vals), max(x_vals)
+        span = max(2.0, xmax - xmin)
+        pad_r = 0.28 * span
+        ax.set_xlim(xmin - 0.08 * span, xmax + pad_r)
+        text_pad = 0.025 * span
+        for fi, fam in enumerate(fams):
+            col = FAM_COLOR.get(fam, "#444")
+            off = (-0.17 + 0.34 * fi) if len(fams) > 1 else 0.0
+            for yi, cid in enumerate(cids):
+                hit = sub[(sub["contrast_id"] == cid) & (sub["family"] == fam)]
+                if hit.empty:
+                    continue
+                r = hit.iloc[0]
+                y = yi + off
+                mu = float(r["delta_rmse_mean_K"])
+                hi = float(r["delta_rmse_max_K"])
+                ax.text(hi + text_pad, y, f"{mu:+.2f} K", va="center", ha="left", fontsize=7.5, color=col)
 
-    labels = [
-        f"{cid.split('_', 1)[0]}: {sub[sub['contrast_id'] == cid]['label'].iloc[0]}"
-        for cid in cids
-    ]
-    ax.set_yticks(y_pos)
-    ax.set_yticklabels(labels, fontsize=8)
-    ax.invert_yaxis()
-    ax.set_xlabel("ΔRMSE appaiato per seed = A − B (K)  |  banda chiara = ±1 std fra seed del controllo B")
-    ax.set_title(
-        f"M2 — Contrasti confermativi ({ROLE_LABEL.get(role, role)}, best; quadrato = |Δ| > std controllo)",
-        loc="left",
+        labels = [
+            f"{cid.split('_', 1)[0]}: {sub[sub['contrast_id'] == cid]['label'].iloc[0]}"
+            for cid in cids
+        ]
+        ax.set_yticks(y_pos)
+        ax.set_yticklabels(labels, fontsize=8)
+        ax.invert_yaxis()
+        ax.set_xlabel("ΔRMSE appaiato per seed = A − B (K)  |  banda = ±1 std controllo B")
+        ax.set_title(ptitle, loc="left", fontsize=9.5, fontweight="bold")
+
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    if handles:
+        uniq = dict(zip(labels, handles))
+        fig.legend(uniq.values(), uniq.keys(), loc="upper center", ncol=len(uniq), frameon=False, bbox_to_anchor=(0.5, 1.04))
+    fig.suptitle(
+        f"M2 — Contrasti confermativi ({ROLE_LABEL.get(role, role)}, best; quadrato = |Δ| > std controllo; scale separate)",
+        y=1.09,
+        fontsize=11,
         fontweight="bold",
     )
-    ax.legend(loc="lower right", frameon=True)
     return _save(fig, dest / "figM2_confirmatory_contrasts.png")
 
 
@@ -259,12 +299,13 @@ def _plot_m3_transfer_matrix(cell_summary: pd.DataFrame, dest: Path, *, checkpoi
                         sd = S[r_i, c_j]
                         badge = "*" if B[r_i, c_j] > 0 else ""
                         txt = f"{val:.1f}{badge}\n±{sd:.1f}" if math.isfinite(sd) else f"{val:.1f}{badge}"
-                        color = "white" if val < mid else "#111"
-                        ax.text(c_j, r_i, txt, ha="center", va="center", fontsize=6.8, color=color)
+                        # viridis_r: high values are dark purple -> white text; low values are bright yellow -> dark text
+                        color = "white" if val > mid else "#111"
+                        ax.text(c_j, r_i, txt, ha="center", va="center", fontsize=6.8, color=color, fontweight="medium")
 
     if im is not None:
         cb = fig.colorbar(im, ax=axes, shrink=0.82, pad=0.02)
-        cb.set_label("RMSE macro medio fra seed (K)  |  * = include run budget_exhausted")
+        cb.set_label(f"RMSE macro medio fra seed (K; scala saturata p2–p98 [{vmin:.0f}, {vmax:.0f}] K)  |  * = include budget_exhausted")
     fig.suptitle(f"M3 — Matrice di trasferimento ({checkpoint_kind}): media ± std fra seed", fontsize=11, fontweight="bold")
     return _save(fig, dest / f"figM3_transfer_matrix_{checkpoint_kind}.png")
 
@@ -354,14 +395,13 @@ def _plot_m4_b_positions_and_distance(b_dist: pd.DataFrame, dest: Path) -> Path 
 
 
 def _plot_m5_sensitivities(sens: pd.DataFrame, cell_summary: pd.DataFrame, dest: Path) -> Path | None:
-    """figM5: Forest plot of sensitivity deltas vs main PIV-A / PIV-B-in + seed-std band."""
+    """figM5: Forest plot of sensitivities split into mask-invariant metrological vs mask-changing OOD."""
     if sens.empty:
         return None
     sub = sens[sens["checkpoint_kind"] == "best"].copy()
     if sub.empty:
         return None
     role = "val_eval" if "val_eval" in set(sub["role"]) else str(sub["role"].iloc[0])
-    # Focus on own PIV-A models on A sensitivities and PIV-B models on B-in sensitivities
     own = sub[
         ((sub["train_cell"] == "PIV-A") & (sub["ref_main_config"] == "PIV-A"))
         | ((sub["train_cell"] == "PIV-B") & (sub["ref_main_config"] == "PIV-B-in"))
@@ -372,13 +412,19 @@ def _plot_m5_sensitivities(sens: pd.DataFrame, cell_summary: pd.DataFrame, dest:
     if own.empty:
         return None
 
-    ecfgs = sorted(own["eval_config"].unique())
+    all_ecfgs = sorted(own["eval_config"].unique())
     fams = _ordered(own["family"].unique(), ("sparse_unet", "adapted_glu"))
 
-    fig, ax = plt.subplots(figsize=(8.8, max(4.0, 0.42 * len(ecfgs) + 1.4)))
-    ax.axvline(0.0, color="#222", lw=1.0, ls="--")
+    def _is_geom_change(ec: str) -> bool:
+        return any(tok in ec for tok in ("EDGE", "SWAP", "SENS-W", "-flag-"))
 
-    # Shade U-Net T2 (PIV-A) seed-std band if available (exact R4 criterion reference!)
+    geom_ecfgs = [e for e in all_ecfgs if _is_geom_change(e)]
+    metro_ecfgs = [e for e in all_ecfgs if not _is_geom_change(e)]
+    panels = [("Sensibilità metrologiche a maschera invariata", metro_ecfgs)]
+    if geom_ecfgs:
+        panels.append(("Sensibilità che cambiano la maschera / geometria (OOD)", geom_ecfgs))
+
+    t2_sd = float("nan")
     if not cell_summary.empty:
         ref = cell_summary[
             (cell_summary["family"] == "sparse_unet")
@@ -388,30 +434,61 @@ def _plot_m5_sensitivities(sens: pd.DataFrame, cell_summary: pd.DataFrame, dest:
             & (cell_summary["role"] == role)
         ]
         if not ref.empty and pd.notna(ref["rmse_K__std"].iloc[0]):
-            sd = float(ref["rmse_K__std"].iloc[0])
-            ax.axvspan(-sd, sd, color="#1b6ca8", alpha=0.10, label=f"±1 std fra seed T2 PIV-A (±{sd:.2f} K)")
+            t2_sd = float(ref["rmse_K__std"].iloc[0])
 
-    for fi, fam in enumerate(fams):
-        col = FAM_COLOR.get(fam, "#444")
-        off = (-0.15 + 0.30 * fi) if len(fams) > 1 else 0.0
-        for yi, ec in enumerate(ecfgs):
-            hit = own[(own["eval_config"] == ec) & (own["family"] == fam)]
-            if hit.empty:
-                continue
-            r = hit.iloc[0]
-            y = yi + off
-            ax.plot([r["delta_rmse_min_K"], r["delta_rmse_max_K"]], [y, y], color=col, lw=1.7)
-            ax.scatter([r["delta_rmse_mean_K"]], [y], color=col, s=36, label=FAM_LABEL.get(fam, fam) if yi == 0 else None)
+    max_rows = max(len(p[1]) for p in panels)
+    fig, axes = plt.subplots(
+        1,
+        len(panels),
+        figsize=(6.4 * len(panels), max(4.6, 0.42 * max_rows + 1.4)),
+        squeeze=False,
+        constrained_layout=True,
+    )
+    for pi, (ptitle, ecfgs) in enumerate(panels):
+        ax = axes[0, pi]
+        ax.axvline(0.0, color="#222", lw=1.0, ls="--")
+        if math.isfinite(t2_sd) and t2_sd > 0:
+            ax.axvspan(-t2_sd, t2_sd, color="#1b6ca8", alpha=0.10, label=f"±1 std fra seed T2 PIV-A (±{t2_sd:.2f} K)" if pi == 0 else None)
+        x_vals = [0.0]
+        if pi == 0 and math.isfinite(t2_sd):
+            x_vals.extend([-t2_sd, t2_sd])
+        for fi, fam in enumerate(fams):
+            col = FAM_COLOR.get(fam, "#444")
+            off = (-0.16 + 0.32 * fi) if len(fams) > 1 else 0.0
+            for yi, ec in enumerate(ecfgs):
+                hit = own[(own["eval_config"] == ec) & (own["family"] == fam)]
+                if hit.empty:
+                    continue
+                r = hit.iloc[0]
+                y = yi + off
+                ax.plot([r["delta_rmse_min_K"], r["delta_rmse_max_K"]], [y, y], color=col, lw=1.7)
+                ax.scatter([r["delta_rmse_mean_K"]], [y], color=col, s=34, label=FAM_LABEL.get(fam, fam) if (yi == 0 and pi == 0) else None)
+                x_vals.extend([float(r["delta_rmse_min_K"]), float(r["delta_rmse_max_K"])])
+        xmin, xmax = min(x_vals), max(x_vals)
+        span = max(0.5, xmax - xmin)
+        ax.set_xlim(xmin - 0.08 * span, xmax + 0.24 * span)
+        tpad = 0.025 * span
+        for fi, fam in enumerate(fams):
+            col = FAM_COLOR.get(fam, "#444")
+            off = (-0.16 + 0.32 * fi) if len(fams) > 1 else 0.0
+            for yi, ec in enumerate(ecfgs):
+                hit = own[(own["eval_config"] == ec) & (own["family"] == fam)]
+                if hit.empty:
+                    continue
+                r = hit.iloc[0]
+                y = yi + off
+                ax.text(float(r["delta_rmse_max_K"]) + tpad, y, f"{float(r['delta_rmse_mean_K']):+.2f}", va="center", ha="left", fontsize=7.0, color=col)
+        ax.set_yticks(range(len(ecfgs)))
+        ax.set_yticklabels(ecfgs, fontsize=8)
+        ax.invert_yaxis()
+        ax.set_xlabel("ΔRMSE (SENS − PIV principale, K)  |  > 0 peggiore")
+        ax.set_title(ptitle, loc="left", fontsize=9.5, fontweight="bold")
 
-    ax.set_yticks(range(len(ecfgs)))
-    ax.set_yticklabels(ecfgs, fontsize=8)
-    ax.invert_yaxis()
-    ax.set_xlabel("ΔRMSE rispetto alla configurazione principale (SENS − PIV principale, K)  |  > 0 peggiore")
-    ax.set_title(f"M5 — Analisi di sensibilità ({ROLE_LABEL.get(role, role)}, best, modelli PIV)", loc="left", fontweight="bold")
-    handles, labels = ax.get_legend_handles_labels()
+    handles, labels = axes[0, 0].get_legend_handles_labels()
     if handles:
         uniq = dict(zip(labels, handles))
-        ax.legend(uniq.values(), uniq.keys(), loc="lower right", fontsize=8)
+        fig.legend(uniq.values(), uniq.keys(), loc="upper center", ncol=len(uniq), frameon=False, bbox_to_anchor=(0.5, 1.04))
+    fig.suptitle(f"M5 — Analisi di sensibilità ({ROLE_LABEL.get(role, role)}, best, modelli PIV; scale separate)", y=1.09, fontsize=11, fontweight="bold")
     return _save(fig, dest / "figM5_sensitivities_forest.png")
 
 
@@ -433,9 +510,9 @@ def _plot_m6_thermal_and_isotherms(per_run: pd.DataFrame, dest: Path) -> Path | 
         ("high_rmse_K", "Zona calda (T ≥ 2100 K) RMSE (K)"),
         ("high_iou", "Zona calda (T ≥ 2100 K) IoU"),
         ("jet_rmse_K", "Getti freddi (T < 1800 K) RMSE (K)"),
-        ("peak_abs_error_K", "Errore assoluto su picco T (K)"),
-        ("iso1800_sym_dist_mm", "Distanza isoterma 1800 K (mm)"),
-        ("iso2100_sym_dist_mm", "Distanza isoterma 2100 K (mm)"),
+        ("peak_abs_error_K", "|max(T_pred) − max(T_true)| (K)"),
+        ("iso1800_sym_dist_mm", "Isoterma 1800 K (dist. bordi binari, mm)"),
+        ("iso2100_sym_dist_mm", "Isoterma 2100 K (dist. bordi binari, mm)"),
     ]
     panels = [(c, lbl) for c, lbl in panels if c in sub.columns and sub[c].notna().any()]
     if not panels:
@@ -552,7 +629,7 @@ def _plot_m7_representative_fields(
     axes[0, 0].set_title(f"LES vera (T)\n{cond.replace('.h5', '')} f{fidx}", fontsize=8.5)
     axes[0, 0].set_xticks([]); axes[0, 0].set_yticks([])
     axes[1, 0].axis("off")
-    axes[1, 0].text(0.5, 0.5, f"Ruolo: {role}\nReplica: 0\nScale comuni:\nT ∈ [{tmin:.0f}, {tmax:.0f}] K\nErr ∈ [±{e_lim:.0f}] K", ha="center", va="center", fontsize=8)
+    axes[1, 0].text(0.5, 0.5, f"Ruolo: {role}\nReplica: 0 (seed 0)\nScale comuni:\nT ∈ [{tmin:.0f}, {tmax:.0f}] K\nErr saturato p99:\n[±{e_lim:.0f}] K", ha="center", va="center", fontsize=8)
 
     im_e = None
     for idx, rec in enumerate(recs, start=1):
@@ -579,13 +656,19 @@ def _plot_m7_representative_fields(
     cb_t.set_label("Temperatura T (K)")
     if im_e is not None:
         cb_e = fig.colorbar(im_e, ax=axes[1, 1:], shrink=0.85, pad=0.01)
-        cb_e.set_label("Errore firmato pred − vera (K)")
+        cb_e.set_label(f"Errore firmato pred − vera (K; saturato a ±p99 = ±{e_lim:.0f} K)")
     fig.suptitle(f"M7 — Confronto visivo su frame rappresentativo a priori (scale comuni) — {cond.replace('.h5', '')} f{fidx}", fontsize=10.5, fontweight="bold")
     return _save(fig, dest / "figM7_representative_fields_common_scale.png")
 
 
-def _plot_m8_best_vs_last_and_bridge(per_run: pd.DataFrame, glu_bridge: pd.DataFrame, dest: Path) -> Path | None:
-    """figM8: best vs last stability + T7 GLU batching bridge."""
+def _plot_m8_best_vs_last_and_bridge(
+    per_run: pd.DataFrame,
+    glu_bridge: pd.DataFrame,
+    dest: Path,
+    *,
+    glu_bridge_e0_per_seed: pd.DataFrame | None = None,
+) -> Path | None:
+    """figM8: best vs last stability + homogeneous E0 T7 GLU batching bridge."""
     if per_run.empty:
         return None
     diag = per_run[per_run["eval_config"] == per_run["train_config_id"]].copy()
@@ -594,7 +677,7 @@ def _plot_m8_best_vs_last_and_bridge(per_run: pd.DataFrame, glu_bridge: pd.DataF
     role = "val_eval" if "val_eval" in set(diag["role"]) else str(diag["role"].iloc[0])
     diag = diag[diag["role"] == role]
 
-    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.2), constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.4), constrained_layout=True)
 
     # Left: best vs last
     ax0 = axes[0]
@@ -627,28 +710,51 @@ def _plot_m8_best_vs_last_and_bridge(per_run: pd.DataFrame, glu_bridge: pd.DataF
         uniq = dict(zip(labels, handles))
         ax0.legend(uniq.values(), uniq.keys(), fontsize=7.8)
 
-    # Right: GLU T7 batching bridge
+    # Right: Homogeneous GLU T7 batching bridge on E0 (and matched Phase 3 cross-check on PIV-A)
     ax1 = axes[1]
     if not glu_bridge.empty:
-        gb = glu_bridge[glu_bridge["checkpoint_kind"] == "best"]
-        if not gb.empty:
-            x = np.arange(len(gb))
-            ax1.bar(x - 0.16, gb["t7_rmse_mean_K"], width=0.30, color="#c0392b", alpha=0.85, label="T7 GLU (microbatch 1, accum 8)")
-            if "m00_glu_orig_rmse_mean_K" in gb.columns and gb["m00_glu_orig_rmse_mean_K"].notna().any():
-                ax1.bar(x + 0.16, gb["m00_glu_orig_rmse_mean_K"], width=0.30, color="#7f8c8d", alpha=0.8, label="Missione 00 GLU orig (batch 8)")
+        gb_e0 = glu_bridge[glu_bridge["eval_config"] == "E0"].copy()
+        if not gb_e0.empty:
+            order_keys = [
+                ("val_eval", "best", "VAL123\nE0 (best)"),
+                ("val_eval", "last", "VAL123\nE0 (last)"),
+                ("seen_train_eval", "best", "seen220\nE0 (best)"),
+                ("seen_train_eval", "last", "seen220\nE0 (last)"),
+            ]
+            rows_plot = []
+            for r_k, ck_k, lbl in order_keys:
+                hit = gb_e0[(gb_e0["role"] == r_k) & (gb_e0["checkpoint_kind"] == ck_k)]
+                if not hit.empty:
+                    rows_plot.append((r_k, ck_k, lbl, hit.iloc[0]))
+            x = np.arange(len(rows_plot))
+            t7_m = [float(it[3]["t7_rmse_mean_K"]) for it in rows_plot]
+            t7_s = [float(it[3]["t7_rmse_std_K"]) if pd.notna(it[3]["t7_rmse_std_K"]) else 0.0 for it in rows_plot]
+            ax1.bar(x - 0.17, t7_m, yerr=t7_s, width=0.32, color="#c0392b", alpha=0.82, capsize=3, label="T7 GLU (mb 1, accum 8; E0)")
+            if "m00_ref_rmse_mean_K" in gb_e0.columns and gb_e0["m00_ref_rmse_mean_K"].notna().any():
+                m0_m = [float(it[3]["m00_ref_rmse_mean_K"]) if pd.notna(it[3]["m00_ref_rmse_mean_K"]) else np.nan for it in rows_plot]
+                m0_s = [float(it[3]["m00_ref_rmse_std_K"]) if pd.notna(it[3]["m00_ref_rmse_std_K"]) else 0.0 for it in rows_plot]
+                ax1.bar(x + 0.17, m0_m, yerr=m0_s, width=0.32, color="#7f8c8d", alpha=0.80, capsize=3, label="M00 GLU orig (batch 8; E0 best)")
+            # Overlay individual seeds if available
+            if glu_bridge_e0_per_seed is not None and not glu_bridge_e0_per_seed.empty:
+                for xi, (r_k, ck_k, _, _) in enumerate(rows_plot):
+                    ps = glu_bridge_e0_per_seed[(glu_bridge_e0_per_seed["role"] == r_k) & (glu_bridge_e0_per_seed["checkpoint_kind"] == ck_k)]
+                    if not ps.empty:
+                        ax1.scatter(np.full(len(ps), xi - 0.17), ps["t7_e0_rmse_K"], color="#111", s=22, zorder=5, label="Seed individuali" if xi == 0 else None)
+                        if "m00_r0_rmse_K" in ps.columns and ps["m00_r0_rmse_K"].notna().any():
+                            ax1.scatter(np.full(ps["m00_r0_rmse_K"].notna().sum(), xi + 0.17), ps["m00_r0_rmse_K"].dropna(), color="#111", s=22, zorder=5)
             ax1.set_xticks(x)
-            ax1.set_xticklabels([f"{r}\n({c})" for r, c in zip(gb["role"], gb["eval_config"])], fontsize=8)
-            ax1.set_ylabel("RMSE macro (K)")
-            ax1.set_title("Ponte di batching GLU (T7 vs Missione 00)", loc="left")
-            ax1.legend(fontsize=8)
+            ax1.set_xticklabels([it[2] for it in rows_plot], fontsize=8)
+            ax1.set_ylabel("RMSE macro su E0 (K; barre = ±1 std fra 3 seed)")
+            ax1.set_title("Ponte di batching omogeneo su E0 (T7 vs M00)", loc="left")
+            ax1.legend(fontsize=7.6, loc="upper left")
         else:
-            ax1.text(0.5, 0.5, "Ponte T7 (best) non presente", ha="center", va="center", transform=ax1.transAxes)
+            ax1.text(0.5, 0.5, "Valutazione E0 di T7 non presente", ha="center", va="center", transform=ax1.transAxes)
             ax1.set_axis_off()
     else:
         ax1.text(0.5, 0.5, "Gruppo ponte T7 non presente nel manifest", ha="center", va="center", transform=ax1.transAxes)
         ax1.set_axis_off()
 
-    fig.suptitle("M8 — Checkpoint best vs last e controllo di batching GLU (T7)", fontsize=11, fontweight="bold")
+    fig.suptitle("M8 — Checkpoint best vs last e controllo omogeneo di batching GLU su E0 (T7)", fontsize=11, fontweight="bold")
     return _save(fig, dest / "figM8_best_vs_last_and_glu_bridge.png")
 
 
@@ -673,7 +779,12 @@ def generate_main_figures(
         _plot_m5_sensitivities(conf["sensitivity_summary"], conf["cell_seed_summary"], dest_main),
         _plot_m6_thermal_and_isotherms(conf["per_run_scenario"], dest_main),
         _plot_m7_representative_fields(audit["table"], agg["exploratory"]["selected_cases"]["a_priori_representative"], dest_main),
-        _plot_m8_best_vs_last_and_bridge(conf["per_run_scenario"], conf["glu_bridge_t7"], dest_main),
+        _plot_m8_best_vs_last_and_bridge(
+            conf["per_run_scenario"],
+            conf["glu_bridge_t7"],
+            dest_main,
+            glu_bridge_e0_per_seed=conf.get("glu_bridge_t7_e0_per_seed"),
+        ),
     ):
         if p is not None:
             produced.append(p)

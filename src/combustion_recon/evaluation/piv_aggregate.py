@@ -154,7 +154,12 @@ def load_audited_per_frame_tables(
             meta_assign["condition"] = df["sim_id"].astype(str)
         if "bias_K" not in df.columns and "mean_signed_error_K" in df.columns:
             meta_assign["bias_K"] = df["mean_signed_error_K"]
-        df = df.assign(**meta_assign)
+        new_cols = {k: v for k, v in meta_assign.items() if k not in df.columns}
+        for k, v in meta_assign.items():
+            if k in df.columns:
+                df[k] = v
+        if new_cols:
+            df = pd.concat([df, pd.DataFrame(new_cols, index=df.index)], axis=1)
         parts.append(df)
 
     if not parts:
@@ -664,13 +669,98 @@ def compute_glu_bridge_table(
     per_run: pd.DataFrame,
     *,
     mission00_baseline_csv: str | Path | None = None,
-) -> pd.DataFrame:
-    """Compare T7 (GLU microbatch 1 / accum 8 on 5% ideal) vs Mission 00 original GLU (batch 8)."""
+    t7_e0_eval_root: str | Path | None = None,
+    phase3_macro_csv: str | Path | None = None,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Compare T7 (GLU microbatch 1 / accum 8 on 5% ideal) vs Mission 00 original GLU (batch 8).
+
+    Strictly matches identical observations:
+    * ``eval_config == 'E0'`` (loaded from homogeneous ``t7_e0_eval_root``) is matched against
+      Mission 00 ``R0`` (``adapted_glu``, ``p_on``, 5% random sites).
+    * Other ``eval_config`` values present in Phase 3 (e.g. ``IDEAL-A``, ``PIV-A``, ``IDEAL-full``)
+      are matched ONLY against Phase 3 M00 GLU ``p_on`` on the **same** ``eval_config`` (best only).
+    * Unmatched configs are never subtracted from M00 ``R0`` (``m00_*`` left NaN).
+
+    Returns ``(bridge_summary_df, bridge_e0_per_seed_df)``.
+    """
     if per_run.empty:
-        return pd.DataFrame()
+        return pd.DataFrame(), pd.DataFrame()
     t7 = per_run[(per_run["group"] == "T7") | (per_run["train_cell"] == "BRIDGE-5pct-IDEAL")].copy()
     if t7.empty:
-        return pd.DataFrame()
+        return pd.DataFrame(), pd.DataFrame()
+
+    # Optional: load homogeneous E0 evaluation of T7 checkpoints (best & last, 3 replicas, seen & val)
+    e0_per_seed_rows: list[dict[str, Any]] = []
+    if t7_e0_eval_root and Path(t7_e0_eval_root).is_dir():
+        e0_root = Path(t7_e0_eval_root)
+        for seed in (0, 1, 2):
+            rid = f"PIV-T7-glu-s{seed}"
+            for kind in ("best", "last"):
+                kdir = e0_root / rid / kind
+                if not (kdir / "per_frame" / "E0").is_dir():
+                    continue
+                gate_info: dict[str, Any] = {}
+                gp = kdir / "gate_replay_E0.json"
+                if gp.is_file():
+                    gate_info = json.loads(gp.read_text(encoding="utf-8"))
+                for role in ("val_eval", "seen_train_eval"):
+                    rep_macros: list[float] = []
+                    for rep in (0, 1, 2):
+                        cp = kdir / "per_frame" / "E0" / role / f"rep{rep}.csv"
+                        if cp.is_file():
+                            df_r = pd.read_csv(cp)
+                            rep_macros.append(float(df_r.groupby("sim_id")["rmse_K"].mean().mean()))
+                    if rep_macros:
+                        e0_per_seed_rows.append(
+                            {
+                                "run_id": rid,
+                                "family": "adapted_glu",
+                                "train_cell": "BRIDGE-5pct-IDEAL",
+                                "model_seed": seed,
+                                "checkpoint_kind": kind,
+                                "role": role,
+                                "eval_config": "E0",
+                                "n_replicas": len(rep_macros),
+                                "t7_e0_rmse_K": float(np.mean(rep_macros)),
+                                "t7_e0_replica_std_K": float(np.std(rep_macros, ddof=1)) if len(rep_macros) >= 2 else 0.0,
+                                "checkpoint_epoch": gate_info.get("epoch"),
+                                "training_loop_ref_K": gate_info.get("training_loop_val_K") if role == "val_eval" else gate_info.get("training_loop_seen_K"),
+                                "replay_delta_K": gate_info.get("delta_val_K") if role == "val_eval" else gate_info.get("delta_seen_K"),
+                                "replay_pass": gate_info.get("all_pass"),
+                            }
+                        )
+
+    e0_per_seed_df = pd.DataFrame(e0_per_seed_rows)
+
+    # Load M00 R0 baseline (per seed and summary)
+    m00_r0_seed = pd.DataFrame()
+    m00_r0_summary = pd.DataFrame()
+    if mission00_baseline_csv and Path(mission00_baseline_csv).is_file():
+        b = pd.read_csv(mission00_baseline_csv)
+        if {"family", "variant", "cell", "role", "rmse_K"}.issubset(b.columns):
+            bg = b[(b["family"] == "adapted_glu") & (b["variant"] == "p_on") & (b["cell"] == "R0")].copy()
+            if not bg.empty:
+                if "model_seed" in bg.columns:
+                    m00_r0_seed = bg[["model_seed", "role", "rmse_K"]].rename(columns={"rmse_K": "m00_r0_rmse_K"})
+                m00_r0_summary = (
+                    bg.groupby("role", dropna=False)["rmse_K"]
+                    .agg(m00_ref_rmse_mean_K="mean", m00_ref_rmse_std_K="std")
+                    .reset_index()
+                )
+                m00_r0_summary["eval_config"] = "E0"
+                m00_r0_summary["checkpoint_kind"] = "best"
+                m00_r0_summary["m00_ref_source"] = "M00_R0_E0_best"
+                # Also allow comparing T7 last on E0 against M00 R0 best (explicitly labelled)
+                m00_r0_last = m00_r0_summary.copy()
+                m00_r0_last["checkpoint_kind"] = "last"
+                m00_r0_last["m00_ref_source"] = "M00_R0_E0_best_ref"
+                m00_r0_summary = pd.concat([m00_r0_summary, m00_r0_last], ignore_index=True)
+
+    if not e0_per_seed_df.empty and not m00_r0_seed.empty:
+        e0_per_seed_df = e0_per_seed_df.merge(m00_r0_seed, on=["model_seed", "role"], how="left")
+        e0_per_seed_df["t7_minus_m00_r0_K"] = e0_per_seed_df["t7_e0_rmse_K"] - e0_per_seed_df["m00_r0_rmse_K"]
+
+    # Build T7 summary across all evaluated configs (including E0 if present)
     t7_s = (
         t7.groupby(["family", "train_cell", "checkpoint_kind", "role", "eval_config"], dropna=False)
         .agg(
@@ -683,19 +773,111 @@ def compute_glu_bridge_table(
         )
         .reset_index()
     )
-    if mission00_baseline_csv and Path(mission00_baseline_csv).is_file():
-        b = pd.read_csv(mission00_baseline_csv)
-        if {"family", "variant", "cell", "role", "rmse_K"}.issubset(b.columns):
-            bg = b[(b["family"] == "adapted_glu") & (b["variant"] == "p_on") & (b["cell"] == "R0")]
-            if not bg.empty:
-                b_s = (
-                    bg.groupby("role", dropna=False)["rmse_K"]
-                    .agg(m00_glu_orig_rmse_mean_K="mean", m00_glu_orig_rmse_std_K="std")
-                    .reset_index()
+    if not e0_per_seed_df.empty:
+        e0_s = (
+            e0_per_seed_df.groupby(["family", "train_cell", "checkpoint_kind", "role", "eval_config"], dropna=False)
+            .agg(
+                n_seeds=("model_seed", "nunique"),
+                t7_rmse_mean_K=("t7_e0_rmse_K", "mean"),
+                t7_rmse_std_K=("t7_e0_rmse_K", "std"),
+                t7_rmse_min_K=("t7_e0_rmse_K", "min"),
+                t7_rmse_max_K=("t7_e0_rmse_K", "max"),
+            )
+            .reset_index()
+        )
+        e0_s["n_budget_exhausted"] = 0
+        t7_s = pd.concat([e0_s, t7_s[t7_s["eval_config"] != "E0"]], ignore_index=True)
+
+    # Optional: load Phase 3 M00 GLU p_on reference on matching PIV eval_configs (best only)
+    ref_parts = []
+    if not m00_r0_summary.empty:
+        ref_parts.append(m00_r0_summary)
+    if phase3_macro_csv and Path(phase3_macro_csv).is_file():
+        p3 = pd.read_csv(phase3_macro_csv)
+        if {"run_id", "eval_config", "role", "mean_rmse_K"}.issubset(p3.columns):
+            p3g = p3[p3["run_id"].astype(str).str.startswith("S7-C149-glu-on-") & (p3["eval_config"] != "E0")].copy()
+            if not p3g.empty:
+                # Average replicas per model first, then mean & std across the 3 M00 GLU seeds
+                p3_seed = p3g.groupby(["run_id", "role", "eval_config"], as_index=False)["mean_rmse_K"].mean()
+                p3_s = (
+                    p3_seed.groupby(["role", "eval_config"], as_index=False)["mean_rmse_K"]
+                    .agg(m00_ref_rmse_mean_K="mean", m00_ref_rmse_std_K="std")
                 )
-                t7_s = t7_s.merge(b_s, on="role", how="left")
-                t7_s["t7_minus_m00_orig_K"] = t7_s["t7_rmse_mean_K"] - t7_s["m00_glu_orig_rmse_mean_K"]
-    return t7_s
+                p3_s["checkpoint_kind"] = "best"
+                p3_s["m00_ref_source"] = "Phase3_M00_GLU_same_config_best"
+                ref_parts.append(p3_s)
+
+    if ref_parts:
+        ref_all = pd.concat(ref_parts, ignore_index=True).drop_duplicates(subset=["checkpoint_kind", "role", "eval_config"])
+        t7_s = t7_s.merge(ref_all, on=["checkpoint_kind", "role", "eval_config"], how="left")
+        t7_s["t7_minus_m00_matched_K"] = t7_s["t7_rmse_mean_K"] - t7_s["m00_ref_rmse_mean_K"]
+        t7_s["comparison_scope"] = np.where(
+            t7_s["eval_config"] == "E0",
+            "homogeneous_E0_batching_bridge",
+            np.where(t7_s["m00_ref_source"].notna(), "matched_piv_config_phase3_cross_check", "t7_only_no_matched_m00"),
+        )
+    else:
+        t7_s["comparison_scope"] = "t7_only_no_matched_m00"
+
+    # Sort so E0 comes first
+    t7_s["_ord"] = np.where(t7_s["eval_config"] == "E0", 0, 1)
+    t7_s = t7_s.sort_values(["_ord", "checkpoint_kind", "role", "eval_config"]).drop(columns=["_ord"]).reset_index(drop=True)
+    return t7_s, e0_per_seed_df
+
+
+def compute_t1_s0_sensitivity(per_run: pd.DataFrame) -> pd.DataFrame:
+    """Declared sensitivity comparing primary T1 (n=5, incl. budget_exhausted s0) vs excluding s0 (n=4)."""
+    if per_run.empty:
+        return pd.DataFrame()
+    u = per_run[(per_run["family"] == "sparse_unet") & (per_run["checkpoint_kind"] == "best")].copy()
+    if u.empty:
+        return pd.DataFrame()
+    rows: list[dict[str, Any]] = []
+    for role in ("val_eval", "seen_train_eval"):
+        ur = u[u["role"] == role]
+        for subset_name, excl_s0 in (("primary_all_5_seeds", False), ("sensitivity_excl_T1_s0_n4", True)):
+            t1_ideal = ur[(ur["train_cell"] == "IDEAL-A") & (ur["eval_config"] == "IDEAL-A")]
+            t1_filt = ur[(ur["train_cell"] == "IDEAL-A") & (ur["eval_config"] == "FILT-A")]
+            t1_piv = ur[(ur["train_cell"] == "IDEAL-A") & (ur["eval_config"] == "PIV-A")]
+            t2_piv = ur[(ur["train_cell"] == "PIV-A") & (ur["eval_config"] == "PIV-A")]
+            t3_ideal = ur[(ur["train_cell"] == "IDEAL-B") & (ur["eval_config"] == "IDEAL-B-in")]
+            if excl_s0:
+                t1_ideal = t1_ideal[t1_ideal["model_seed"] != 0]
+                t1_filt = t1_filt[t1_filt["model_seed"] != 0]
+                t1_piv = t1_piv[t1_piv["model_seed"] != 0]
+                t2_piv = t2_piv[t2_piv["model_seed"] != 0]
+                t3_ideal = t3_ideal[t3_ideal["model_seed"] != 0]
+            if t1_ideal.empty:
+                continue
+            def _pair(a_df: pd.DataFrame, b_df: pd.DataFrame) -> tuple[float, float]:
+                m = a_df[["model_seed", "rmse_K"]].merge(b_df[["model_seed", "rmse_K"]], on="model_seed", suffixes=("_a", "_b"))
+                d = m["rmse_K_a"] - m["rmse_K_b"]
+                return float(d.mean()), float(d.std(ddof=1)) if len(d) >= 2 else float("nan")
+            c1_m, c1_s = _pair(t2_piv, t1_ideal)
+            c2_m, c2_s = _pair(t2_piv, t1_piv)
+            c3_m, c3_s = _pair(t1_filt, t1_ideal)
+            c4_m, c4_s = _pair(t1_piv, t1_filt)
+            c5_m, c5_s = _pair(t3_ideal, t1_ideal)
+            rows.append(
+                {
+                    "role": role,
+                    "subset": subset_name,
+                    "n_seeds": int(t1_ideal["model_seed"].nunique()),
+                    "T1_IDEAL_A_mean_K": float(t1_ideal["rmse_K"].mean()),
+                    "T1_IDEAL_A_std_K": float(t1_ideal["rmse_K"].std(ddof=1)),
+                    "C1_piv_loss_mean_K": c1_m,
+                    "C1_piv_loss_std_K": c1_s,
+                    "C2_coherent_train_mean_K": c2_m,
+                    "C2_coherent_train_std_K": c2_s,
+                    "C3_filter_only_mean_K": c3_m,
+                    "C3_filter_only_std_K": c3_s,
+                    "C4_noise_only_mean_K": c4_m,
+                    "C4_noise_only_std_K": c4_s,
+                    "C5_coverage_mean_K": c5_m,
+                    "C5_coverage_std_K": c5_s,
+                }
+            )
+    return pd.DataFrame(rows)
 
 
 def hierarchical_block_bootstrap(
@@ -883,19 +1065,46 @@ def compute_exploratory_tables(
             pair_parts.append(m[["pair_kind", "role", "condition", "frame_index", "rmse_left_K", "rmse_right_K", "delta_K"]])
     paired_deltas = pd.concat(pair_parts, ignore_index=True) if pair_parts else pd.DataFrame()
 
-    # 3. Per-condition RMSE enriched with NH3%, phi, v_ref and sigma_u
-    pc_cell = (
-        per_condition.groupby(
-            ["family", "train_cell", "checkpoint_kind", "eval_config", "role", "condition"], dropna=False
+    # 3. Per-condition summary enriched with NH3%, phi, v_ref and sigma_u.
+    # IMPORTANT (roadmap §7.3 & Sol/Neon consolidation): average noise replicas per seed FIRST,
+    # then compute inter-seed mean and sample std (ddof=1) across training seeds!
+    seed_cond_grp = ["family", "train_cell", "checkpoint_kind", "eval_config", "role", "condition", "model_seed"]
+    cond_metric_cols = [
+        c for c in (
+            "rmse_K", "mae_K", "bias_K", "abs_bias_K", "centered_rmse_K",
+            "high_rmse_K", "high_iou", "jet_rmse_K", "peak_abs_error_K", "p95_abs_error_K",
+            "iso1800_sym_dist_mm", "iso1800_p95_dist_mm", "iso2100_sym_dist_mm", "iso2100_p95_dist_mm",
         )
-        .agg(
-            rmse_mean_K=("rmse_K", "mean"),
-            rmse_std_K=("rmse_K", "std"),
-            bias_mean_K=("bias_K", "mean"),
-            n_seeds=("model_seed", "nunique"),
+        if c in per_condition.columns
+    ]
+    pc_seed = per_condition.groupby(seed_cond_grp, dropna=False)[cond_metric_cols].mean().reset_index()
+
+    cell_cond_grp = ["family", "train_cell", "checkpoint_kind", "eval_config", "role", "condition"]
+    agg_spec: dict[str, tuple[str, str]] = {
+        "n_seeds": ("model_seed", "nunique"),
+        "rmse_mean_K": ("rmse_K", "mean"),
+        "rmse_std_K": ("rmse_K", "std"),
+        "bias_mean_K": ("bias_K", "mean"),
+    }
+    for mc in cond_metric_cols:
+        if mc not in ("rmse_K", "bias_K"):
+            agg_spec[f"{mc}__mean"] = (mc, "mean")
+            agg_spec[f"{mc}__std"] = (mc, "std")
+    pc_cell = pc_seed.groupby(cell_cond_grp, dropna=False).agg(**agg_spec).reset_index()
+
+    # Also attach per-condition valid/empty/full counts from per_frame (averaged across seeds/replicas)
+    cnt_cols = [c for c in ("omega_high_empty", "iso1800_valid", "iso1800_pred_empty", "iso1800_pred_full", "iso2100_valid", "iso2100_pred_empty", "iso2100_pred_full") if c in per_frame.columns]
+    if cnt_cols:
+        pf_cnt = (
+            per_frame.groupby(seed_cond_grp + ["replica"], dropna=False)[cnt_cols]
+            .sum()
+            .reset_index()
+            .groupby(cell_cond_grp, dropna=False)[cnt_cols]
+            .mean()
+            .reset_index()
         )
-        .reset_index()
-    )
+        pf_cnt = pf_cnt.rename(columns={c: f"mean_n_{c}" for c in cnt_cols})
+        pc_cell = pc_cell.merge(pf_cnt, on=cell_cond_grp, how="left")
     nh3_list, phi_list, vref_list, sig_list = [], [], [], []
     for c in pc_cell["condition"].astype(str):
         mm = re.match(r"^(\d+)NH3_([0-9]+(?:\.[0-9]+)?)", c)
@@ -1019,10 +1228,13 @@ def run_full_aggregation(
     sens = compute_sensitivity_table(hier["per_run_scenario"])
     b_dist = compute_b_positions_and_distance_table(hier["per_run_scenario"])
     rej_nodes = compute_rej_node_table(hier["per_run_scenario"])
-    t7_bridge = compute_glu_bridge_table(
+    t7_bridge, t7_e0_per_seed = compute_glu_bridge_table(
         hier["per_run_scenario"],
         mission00_baseline_csv=manifest.get("mission00_baseline_csv"),
+        t7_e0_eval_root=manifest.get("t7_e0_eval_root"),
+        phase3_macro_csv=manifest.get("phase3_macro_csv"),
     )
+    t1_s0_sens = compute_t1_s0_sensitivity(hier["per_run_scenario"])
     boot_val = hierarchical_block_bootstrap(per_frame, role="val_eval", checkpoint_kind="best", n_boot=n_boot)
     tm_best = build_transfer_matrix(hier["cell_seed_summary"], checkpoint_kind="best", metric="rmse_K")
     tm_last = build_transfer_matrix(hier["cell_seed_summary"], checkpoint_kind="last", metric="rmse_K")
@@ -1048,6 +1260,8 @@ def run_full_aggregation(
             "b_positions_and_distance": b_dist,
             "rej_node_metrics": rej_nodes,
             "glu_bridge_t7": t7_bridge,
+            "glu_bridge_t7_e0_per_seed": t7_e0_per_seed,
+            "t1_s0_sensitivity": t1_s0_sens,
             "hierarchical_bootstrap_val": boot_val,
         },
         "exploratory": {

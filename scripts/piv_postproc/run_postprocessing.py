@@ -54,10 +54,12 @@ def _git_info() -> dict[str, Any]:
     head = _run(["rev-parse", "HEAD"])
     branch = _run(["rev-parse", "--abbrev-ref", "HEAD"])
     porcelain = _run(["status", "--porcelain"]) or ""
+    dirty = [ln for ln in porcelain.splitlines() if ln.strip()]
     return {
         "git_sha": head,
         "git_branch": branch,
-        "working_tree_clean": len([ln for ln in porcelain.splitlines() if ln.strip()]) == 0,
+        "working_tree_clean": len(dirty) == 0,
+        "dirty_entries": dirty,
     }
 
 
@@ -257,10 +259,23 @@ def run_pipeline(
             if isinstance(obj, pd.DataFrame):
                 if name in ("per_condition", "macro_by_replica"):
                     p = _write_csv_gz(obj, conf_dir / f"{name}.csv.gz")
+                    conf_files.append(p)
+                    if name == "per_condition" and not obj.empty:
+                        light_cols = [
+                            c for c in (
+                                "run_id", "checkpoint_kind", "eval_config", "role", "replica", "condition",
+                                "rmse_K", "mae_K", "bias_K", "abs_bias_K", "centered_rmse_K",
+                                "high_rmse_K", "high_iou", "jet_rmse_K", "peak_abs_error_K", "p95_abs_error_K",
+                                "iso1800_sym_dist_mm", "iso1800_p95_dist_mm", "iso2100_sym_dist_mm", "iso2100_p95_dist_mm",
+                            )
+                            if c in obj.columns
+                        ]
+                        p_l = _write_csv_gz(obj[light_cols], conf_dir / "per_condition_compact.csv.gz")
+                        conf_files.append(p_l)
                 else:
                     p = conf_dir / f"{name}.csv"
                     atomic_write_csv(obj, p)
-                conf_files.append(p)
+                    conf_files.append(p)
             else:
                 p = conf_dir / f"{name}.json"
                 atomic_write_json(p, obj)
