@@ -1,0 +1,27 @@
+{
+  "input_signature": "917d913a948b9cc2bbf94f11b73ece30b6a9aac490c159b8b1e432b4935f9439",
+  "ok": true,
+  "outputs": {
+    "tables/confirmatory/b_positions_and_distance.csv": "736a5a64e996c69fee72de1be20d2ca9bdba796212ec585f9c771947eea58111",
+    "tables/confirmatory/cell_seed_summary.csv": "f8d02275acaa9cf9af23ccb3e813746134a255663d2fed2f711966202aa0bea2",
+    "tables/confirmatory/confirmatory_contrasts.csv": "53ba62f5588f05e44e7eecf1adccb830318cf8449440965b85b2c3ad6fe9045f",
+    "tables/confirmatory/glu_bridge_t7.csv": "74254ddcc9afaf46682ed88b6f0737f40ad6c577e36adb5ff0d92d767f5630b6",
+    "tables/confirmatory/hierarchical_bootstrap_val.csv": "08a10fe7b27939f6f2e185c914cdb3727e1a66731a4d2a4d655e68edd31ae503",
+    "tables/confirmatory/macro_by_replica.csv.gz": "fbfef33d25fad3af35c1991b07641edb3f1d87f9df42ef4d2f7299fc16e49af0",
+    "tables/confirmatory/per_condition.csv.gz": "d9f6f53197120acef6684ece684b56a0a7398993b4e56bb2258ece04779d1b79",
+    "tables/confirmatory/per_run_scenario.csv": "a7a9a3985090acd26ca6e006d6a52c9edfb5b099b297f39586e429636f08854b",
+    "tables/confirmatory/r4_decision_indicators.json": "6c323537fa3ac77b72c7556b92ef794f103bf0273ca278b903e8ea01bd3c2e15",
+    "tables/confirmatory/rej_node_metrics.csv": "a13b13399bcb6af0955083ba6d818b9c866962cb27c469c875eab97f031da91b",
+    "tables/confirmatory/sensitivity_summary.csv": "aef634879ab495a55dc1ecf13149742c8d2a27e2db797e27bf6726566ff026d2",
+    "tables/confirmatory/transfer_matrix_best.csv": "5c19a75b134a93417ea00d78a771c806e6f8296fafb35d9cd81b6e951068351c",
+    "tables/confirmatory/transfer_matrix_last.csv": "99d076497667074e7e9e200ce5f16b1f1f2053ed9e57db37dd44595918549767",
+    "tables/exploratory/condition_vs_vref.csv": "cf7c01fb3f5b76a181841efa2b863a10c8af86526f1ac1b56abd80189dd77eae",
+    "tables/exploratory/frame_error_quantiles.csv": "afe5d5b679a862ae209e7cfbecbf7f58511838548e08a3855b6f956493f3ea52",
+    "tables/exploratory/paired_frame_deltas.csv.gz": "ef6f006e5a39bbf9e312bf4c91f7251213ef814a51022f31325aa89d693d0eea",
+    "tables/exploratory/selected_cases.json": "9fcfea1bbd929d87f5dbab179925e322995f0ecdeb5a51aefd496730acfa0c37",
+    "tables/exploratory/train_epoch_curves.csv.gz": "e3d362c1cf0a0dc024d2c24a100e23be5c57be6cdb5a81cb863d65a3032b7fc6",
+    "tables/exploratory/training_curves_summary.csv": "5546d36fdd1d783c51ab3adf7bfedb437c4a7d2b6d2aa7f640f7adf3e0c2efab",
+    "tables/exploratory/val_eval_curves.csv.gz": "cc70f3411d4b84d01ead01a7da2337e2a9da4881c637eef2d43b14368036c411"
+  },
+  "stage": "aggregate"
+}

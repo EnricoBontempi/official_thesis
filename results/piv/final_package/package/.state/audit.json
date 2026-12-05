@@ -1,0 +1,10 @@
+{
+  "input_signature": "7c385ff016c21941c2129d39122a3673e00215c8ff837922f995bcbbfafd11f7",
+  "ok": true,
+  "outputs": {
+    "STATUS_REPORT.md": "b87b8417ef8e3f95da4a6a6e55438b8d9e7f497e6209a99c9dc6e2cccfbdf34f",
+    "run_status_audit.csv": "630c3d16a14c54c071e1f5192ca930710926ff58c19cb599318a5980e7679e28",
+    "run_status_summary.json": "ad087718dbffb86f5df671c92b308c3daefbcfb8cd00955138106fcf21ae4a19"
+  },
+  "stage": "audit"
+}

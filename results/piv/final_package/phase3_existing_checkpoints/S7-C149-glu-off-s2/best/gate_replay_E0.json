@@ -1,0 +1,75 @@
+{
+  "all_pass": true,
+  "max_abs_delta_K": 0.0014482530588466602,
+  "n_expected": 6,
+  "n_within_tolerance": 6,
+  "rows": [
+    {
+      "delta_K": 1.7250626356712928e-05,
+      "n_frames": 220,
+      "r0_macro_rmse_K": 52.19627861805999,
+      "reference_present": true,
+      "replica": 0,
+      "role": "seen_train_eval",
+      "run_id": "S7-C149-glu-off-s2",
+      "s7_reference_rmse_K": 52.196261367433635,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 0.0008340304475566995,
+      "n_frames": 220,
+      "r0_macro_rmse_K": 52.3286640086994,
+      "reference_present": true,
+      "replica": 1,
+      "role": "seen_train_eval",
+      "run_id": "S7-C149-glu-off-s2",
+      "s7_reference_rmse_K": 52.32782997825184,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 0.00016669261850665862,
+      "n_frames": 220,
+      "r0_macro_rmse_K": 52.172575380599156,
+      "reference_present": true,
+      "replica": 2,
+      "role": "seen_train_eval",
+      "run_id": "S7-C149-glu-off-s2",
+      "s7_reference_rmse_K": 52.17240868798065,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 7.267506671126966e-05,
+      "n_frames": 123,
+      "r0_macro_rmse_K": 43.82974835619942,
+      "reference_present": true,
+      "replica": 0,
+      "role": "val_eval",
+      "run_id": "S7-C149-glu-off-s2",
+      "s7_reference_rmse_K": 43.829675681132706,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 0.0012098173882506558,
+      "n_frames": 123,
+      "r0_macro_rmse_K": 43.79134693925235,
+      "reference_present": true,
+      "replica": 1,
+      "role": "val_eval",
+      "run_id": "S7-C149-glu-off-s2",
+      "s7_reference_rmse_K": 43.7901371218641,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 0.0014482530588466602,
+      "n_frames": 123,
+      "r0_macro_rmse_K": 43.650034980573764,
+      "reference_present": true,
+      "replica": 2,
+      "role": "val_eval",
+      "run_id": "S7-C149-glu-off-s2",
+      "s7_reference_rmse_K": 43.64858672751492,
+      "within_tolerance": true
+    }
+  ],
+  "tolerance_K": 0.05
+}

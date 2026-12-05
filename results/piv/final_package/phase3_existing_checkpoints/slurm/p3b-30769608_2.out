@@ -1,0 +1,2 @@
+[2026-11-27T23:17:41-0500] piv_phase3 E0 replay gate all_pass=True max_abs_delta=7.105427357601002e-15
+[2026-11-27T23:29:57-0500] piv_phase3 done {'computed': 234, 'skipped': 0, 'out_kind_dir': '/home/bontempi/official_thesis_piv_phase3/O-C149-on-s0/best'}

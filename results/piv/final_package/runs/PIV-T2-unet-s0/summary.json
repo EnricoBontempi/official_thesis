@@ -1,0 +1,59 @@
+{
+  "amp_enabled": false,
+  "best_seen_diagnostic_epoch": 380,
+  "best_seen_diagnostic_metric": 30.819766355689648,
+  "best_val_epoch": 410,
+  "best_val_metric": 26.65523180149954,
+  "clip_events": 569,
+  "completed": false,
+  "early_stop_bad_evals": 15,
+  "early_stop_ref_metric": 26.65523180149954,
+  "elapsed_s": 5431.669328264019,
+  "epochs_completed": 920,
+  "family": "sparse_unet",
+  "n_epochs_planned": 1000,
+  "pool_id": "C149",
+  "pool_size": 2980,
+  "precision": "fp32",
+  "presentations_per_scientific_epoch": 760,
+  "samples_seen": 699200,
+  "selection": {
+    "best_val_metric": 26.65523180149954,
+    "early_stop_bad_evals": 0,
+    "early_stop_ref_metric": 26.65523180149954,
+    "epoch": 410,
+    "lr": 0.0005,
+    "lr_reduced": false,
+    "mask_epoch": 409,
+    "seen_mean_condition_rmse_K": 31.002308988876667,
+    "train_mean_condition_rmse_K": 12.278288658476752,
+    "update": 38950,
+    "val_mean_condition_rmse_K": 26.65523180149954,
+    "val_per_replica": [
+      {
+        "mean_condition_rmse_K": 26.643395846298983,
+        "replica_id": 0
+      },
+      {
+        "mean_condition_rmse_K": 26.633791101547477,
+        "replica_id": 1
+      },
+      {
+        "mean_condition_rmse_K": 26.688508456652162,
+        "replica_id": 2
+      }
+    ]
+  },
+  "status": "stopped_early_plateau",
+  "stop_reason": "early_stop_no_rel_improvement_0.001_for_15_evals",
+  "tf32_policy": {
+    "allow_tf32": false,
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false
+  },
+  "torch_compile": false,
+  "total_updates_planned": 95000,
+  "updates": 87400,
+  "updates_per_epoch": 95,
+  "use_scientific_stream": true
+}

@@ -1,0 +1,146 @@
+{
+ "written": "2026-11-28T16:45-05:00",
+ "source": "squeue/sacct job names + scontrol Dependency (afterok on the run's extend array element); registry eval_jobs was {} because the registry writer regex did not match bash 'declare -p' output",
+ "eval_jobs": {
+  "PIV-T5-piv-glu-s0": {
+   "eval_job": 30791397,
+   "depends_on": "afterok:30791380_0"
+  },
+  "PIV-T5-piv-glu-s1": {
+   "eval_job": 30791398,
+   "depends_on": "afterok:30791380_1"
+  },
+  "PIV-T5-piv-glu-s2": {
+   "eval_job": 30791399,
+   "depends_on": "afterok:30791380_2"
+  },
+  "PIV-T2-unet-s0": {
+   "eval_job": 30791400,
+   "depends_on": "afterok:30791380_3"
+  },
+  "PIV-T2-unet-s1": {
+   "eval_job": 30791401,
+   "depends_on": "afterok:30791380_4"
+  },
+  "PIV-T2-unet-s2": {
+   "eval_job": 30791402,
+   "depends_on": "afterok:30791380_5"
+  },
+  "PIV-T2-unet-s3": {
+   "eval_job": 30791403,
+   "depends_on": "afterok:30791380_6"
+  },
+  "PIV-T2-unet-s4": {
+   "eval_job": 30791404,
+   "depends_on": "afterok:30791380_7"
+  },
+  "PIV-T4-unet-s0": {
+   "eval_job": 30791405,
+   "depends_on": "afterok:30791380_8"
+  },
+  "PIV-T4-unet-s1": {
+   "eval_job": 30791406,
+   "depends_on": "afterok:30791380_9"
+  },
+  "PIV-T4-unet-s2": {
+   "eval_job": 30791407,
+   "depends_on": "afterok:30791380_10"
+  },
+  "PIV-T4-unet-s3": {
+   "eval_job": 30791436,
+   "depends_on": "afterok:30791380_11"
+  },
+  "PIV-T4-unet-s4": {
+   "eval_job": 30791437,
+   "depends_on": "afterok:30791380_12"
+  },
+  "PIV-T7-glu-s0": {
+   "eval_job": 30791438,
+   "depends_on": "afterok:30791380_13"
+  },
+  "PIV-T7-glu-s1": {
+   "eval_job": 30791439,
+   "depends_on": "afterok:30791380_14"
+  },
+  "PIV-T7-glu-s2": {
+   "eval_job": 30791440,
+   "depends_on": "afterok:30791380_15"
+  },
+  "PIV-T5-ideal-glu-s0": {
+   "eval_job": 30791441,
+   "depends_on": "afterok:30791396_0"
+  },
+  "PIV-T5-ideal-glu-s1": {
+   "eval_job": 30791442,
+   "depends_on": "afterok:30791396_1"
+  },
+  "PIV-T5-ideal-glu-s2": {
+   "eval_job": 30791443,
+   "depends_on": "afterok:30791396_2"
+  },
+  "PIV-T6-piv-glu-s0": {
+   "eval_job": 30791445,
+   "depends_on": "afterok:30791396_3"
+  },
+  "PIV-T6-piv-glu-s1": {
+   "eval_job": 30791451,
+   "depends_on": "afterok:30791396_4"
+  },
+  "PIV-T6-piv-glu-s2": {
+   "eval_job": 30791453,
+   "depends_on": "afterok:30791396_5"
+  },
+  "PIV-T6-ideal-glu-s0": {
+   "eval_job": 30791455,
+   "depends_on": "afterok:30791396_6"
+  },
+  "PIV-T6-ideal-glu-s1": {
+   "eval_job": 30791457,
+   "depends_on": "afterok:30791396_7"
+  },
+  "PIV-T6-ideal-glu-s2": {
+   "eval_job": 30791458,
+   "depends_on": "afterok:30791396_8"
+  },
+  "PIV-T1-unet-s0": {
+   "eval_job": 30791459,
+   "depends_on": "afterok:30873485_9 (repointed 2026-11-28, was afterok:30791396_9)"
+  },
+  "PIV-T1-unet-s1": {
+   "eval_job": 30791460,
+   "depends_on": "afterok:30873486_10 (repointed 2026-11-28, was afterok:30791396_10)"
+  },
+  "PIV-T1-unet-s2": {
+   "eval_job": 30791468,
+   "depends_on": "afterok:30873486_11 (repointed 2026-11-28, was afterok:30791396_11)"
+  },
+  "PIV-T1-unet-s3": {
+   "eval_job": 30791478,
+   "depends_on": "afterok:30791396_12"
+  },
+  "PIV-T1-unet-s4": {
+   "eval_job": 30791479,
+   "depends_on": "afterok:30791396_13"
+  },
+  "PIV-T3-unet-s0": {
+   "eval_job": 30791483,
+   "depends_on": "afterok:30791396_14"
+  },
+  "PIV-T3-unet-s1": {
+   "eval_job": 30791486,
+   "depends_on": "afterok:30791396_15"
+  },
+  "PIV-T3-unet-s2": {
+   "eval_job": 30791488,
+   "depends_on": "afterok:30791396_16"
+  },
+  "PIV-T3-unet-s3": {
+   "eval_job": 30791490,
+   "depends_on": "afterok:30791396_17"
+  },
+  "PIV-T3-unet-s4": {
+   "eval_job": 30791492,
+   "depends_on": "afterok:30791396_18"
+  }
+ }
+}

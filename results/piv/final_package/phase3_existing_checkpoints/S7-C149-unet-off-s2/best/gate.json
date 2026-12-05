@@ -1,0 +1,75 @@
+{
+  "all_pass": true,
+  "max_abs_delta_K": 7.105427357601002e-15,
+  "n_expected": 6,
+  "n_within_tolerance": 6,
+  "rows": [
+    {
+      "delta_K": 0.0,
+      "n_frames": 220,
+      "r0_macro_rmse_K": 47.06281455770174,
+      "reference_present": true,
+      "replica": 0,
+      "role": "seen_train_eval",
+      "run_id": "S7-C149-unet-off-s2",
+      "s7_reference_rmse_K": 47.06281455770174,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 0.0,
+      "n_frames": 220,
+      "r0_macro_rmse_K": 47.09464965495656,
+      "reference_present": true,
+      "replica": 1,
+      "role": "seen_train_eval",
+      "run_id": "S7-C149-unet-off-s2",
+      "s7_reference_rmse_K": 47.09464965495656,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": -7.105427357601002e-15,
+      "n_frames": 220,
+      "r0_macro_rmse_K": 47.27963989703092,
+      "reference_present": true,
+      "replica": 2,
+      "role": "seen_train_eval",
+      "run_id": "S7-C149-unet-off-s2",
+      "s7_reference_rmse_K": 47.279639897030926,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": -7.105427357601002e-15,
+      "n_frames": 123,
+      "r0_macro_rmse_K": 41.33596704708011,
+      "reference_present": true,
+      "replica": 0,
+      "role": "val_eval",
+      "run_id": "S7-C149-unet-off-s2",
+      "s7_reference_rmse_K": 41.33596704708012,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 0.0,
+      "n_frames": 123,
+      "r0_macro_rmse_K": 42.09629495004095,
+      "reference_present": true,
+      "replica": 1,
+      "role": "val_eval",
+      "run_id": "S7-C149-unet-off-s2",
+      "s7_reference_rmse_K": 42.09629495004095,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": -7.105427357601002e-15,
+      "n_frames": 123,
+      "r0_macro_rmse_K": 41.22150893201382,
+      "reference_present": true,
+      "replica": 2,
+      "role": "val_eval",
+      "run_id": "S7-C149-unet-off-s2",
+      "s7_reference_rmse_K": 41.221508932013826,
+      "within_tolerance": true
+    }
+  ],
+  "tolerance_K": 0.05
+}

@@ -1,0 +1,22 @@
+{
+  "best_val_epoch": 430,
+  "best_val_metric": 39.426631071870666,
+  "early_stop_bad_evals": 15,
+  "early_stop_ref_metric": 39.426631071870666,
+  "elapsed_s": 137604.848146711,
+  "epoch": 820,
+  "epoch_mean_loss": 0.0068410189630843605,
+  "family": "adapted_glu",
+  "last_train_loss": 0.006588367890799418,
+  "lr": 1e-05,
+  "mask_epoch": 819,
+  "samples_seen": 623200,
+  "status": "stopped_early_plateau",
+  "stop_reason": "early_stop_no_rel_improvement_0.001_for_15_evals",
+  "tf32_policy": {
+    "allow_tf32": false,
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false
+  },
+  "update": 77900
+}

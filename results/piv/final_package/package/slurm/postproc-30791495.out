@@ -1,0 +1,6 @@
+[2026-12-03T09:22:48-0500] piv-postproc stage audit: written
+[2026-12-03T09:26:22-0500] piv-postproc stage aggregate: wrote 13 confirmatory + 7 exploratory files
+[2026-12-03T09:26:22-0500] piv-postproc stage accounting: written
+[2026-12-03T09:26:27-0500] piv-postproc stage figures_main: generated 8 main figures
+[2026-12-03T09:26:51-0500] piv-postproc stage figures_atlas: generated 26 atlas figures across 7 sections
+[2026-12-03T09:26:51-0500] piv-postproc POSTPROC_COMPLETE (strict scientific package)

@@ -1,0 +1,232 @@
+{
+  "allow_tf32": false,
+  "amp_enabled": false,
+  "authorization_flag": "authorize-scientific-piv",
+  "cache_payload_sha256": {
+    "aggregate_sha256": "fa1c9358deb3bda0313cd74f9ab6855af87bc969c4069a463073d4c4120f03b4",
+    "cache_root": "/home/bontempi/official_thesis_data/month2_dense_unet_cache_c149",
+    "files": {
+      "geometry.npz": "97e2e9df79c87a3fbf019fa1d9ac270aafe42319f83425afb5f3fb3be8f36ce7",
+      "manifest.json": "78d69096c9f08cc450147b575b7eeae47dc525c89b3115d870be1af8158d9797",
+      "seen_train_eval/frames.json": "1a3bcd1a2fb672324ad0c695c30ccc052c890d5f3872ef92ea277e16b0f766d1",
+      "seen_train_eval/p_norm.npy": "07f4ba5804f2797fb6a4e8ae5034cac2e9b611105dba23aa53003db5f6b71be4",
+      "seen_train_eval/target_T_K.npy": "3127d94a175aba856314b6427d3770922f51fb4ee4e29dbbef94b396a2b7f2b9",
+      "seen_train_eval/target_T_norm.npy": "7d591951848b197fda5fffc0d05daafe54e03645ddf24661bcc942633d5baa3f",
+      "seen_train_eval/vi_norm.npy": "b406b2b435f95a1910ecf7a09ce05a63979e7cf1bfdd2b1524c1c6541d883d8e",
+      "seen_train_eval/vj_norm.npy": "9b486f9ce42b1dfeeec41ae8e68261bb7e633d5f1e22344ed54bf0642345f40b",
+      "train_fit/frames.json": "e9e062027e306ff5ed556a4e021f5aa1cec56c4522f353ca43c729ef50f51725",
+      "train_fit/p_norm.npy": "bc90d697eb5705d26ab8005f0999fcc6ba9a6b6f84fc1a1942b4a7716345cc93",
+      "train_fit/target_T_K.npy": "6617d623d42b95a16217736053075b92b54110ebc90f77c3105fd3a5d55cf993",
+      "train_fit/target_T_norm.npy": "4cad0c51828ef25d036fc22fea8f4c2809356129ecf6087f5b08740777539dee",
+      "train_fit/vi_norm.npy": "4d422ec8812c31a4e27a133ee629412c50cd15a47b3e37acbda5169e88f3a75b",
+      "train_fit/vj_norm.npy": "2c699f7c685e30ef4350d699c025ac1c5ff14faff9848dd88f4e81f319dfb0f7",
+      "val_eval/frames.json": "d17fb6a1876d31e52a053c9a3d05f0382b61480578a8d26f51be178ba740a01b",
+      "val_eval/p_norm.npy": "54430dc9a3207e9f2676e2c896b3610caa5e86eaab51436f3cb7c304521ae6b0",
+      "val_eval/target_T_K.npy": "d2b94ac35fc888a2583dcb1df6a5623dbb60f3bd413052b11ffed57ff8543efe",
+      "val_eval/target_T_norm.npy": "a13ae5f7009caefe341cf0e7478fce168c90fca8e4ce9af7cfcf4a4e96a24c25",
+      "val_eval/vi_norm.npy": "79b357b69402c8e01038ff0b46cb000023a51ba1708c3645a4c1c46d6b5281a1",
+      "val_eval/vj_norm.npy": "969634ba374a7963f71b706174d3fd9b82c5db79297e32dfd1ad928e0f0c036f"
+    },
+    "n_files": 20
+  },
+  "config_path": "configs/experiments/piv_campaign/PIV-T2-unet-s2.yaml",
+  "config_sha256": "8e615825ea4edbbd3130973d42818527a453de820cf45832aea02306db4c385a",
+  "contract_meta": {
+    "experiment_id": "piv_campaign_PIV-T2-unet-s2_v1",
+    "family": "sparse_unet",
+    "n_epochs": 1000,
+    "p_conditioning": true,
+    "profiling_diagnostic_only": false,
+    "scientific_training_authorized": true,
+    "site_fraction": 0.05,
+    "warmup_updates": 950
+  },
+  "eval_mask_aggregate_payload_sha256": "7be78f35ffea2ebc598adce8cec39dc719339aac17ecadde3137f2064891ffeb",
+  "eval_mask_manifest_file_sha256": "2e2d8ff6edabf62ad56702a155140d064c0b4014d06ee96debf52811efa5c75e",
+  "expect_cache_hashes_path": "/home/bontempi/official_thesis_data/month2_dense_unet_cache_c149/payload_hashes.json",
+  "family": "sparse_unet",
+  "git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+  "init_state_dict_sha256": "f8d2ed895beabd117d709ff89743a46512911094a2da17ecf2501cc627ff086f",
+  "mask_payload_sha256": "2e2d8ff6edabf62ad56702a155140d064c0b4014d06ee96debf52811efa5c75e",
+  "model_config_sha256": "c9dd1f78f900f34ce1958c6e1f73b708eaa472d1097f74c480f29d09013c02cd",
+  "non_scientific_smoke": false,
+  "operational": null,
+  "p_conditioning": true,
+  "piv_campaign": {
+    "batching": {
+      "effective_batch": 8,
+      "microbatch_size": null
+    },
+    "cell": "T2",
+    "group": "T2",
+    "namespaces": {
+      "selection": "role selection, replica = mask replica (3)",
+      "train": "role train, replica = epoch"
+    },
+    "observation": "PIV-A",
+    "realization_key": "(namespace, role seed, operator, component, sim_id, frame, epoch|replica); no model seed, no family",
+    "selection": "VAL of the SAME observation, selection namespace, 3 replicas, first absolute minimum; last and curve always kept",
+    "selection_role": "selection",
+    "spec": "configs/observations/piv_observation_spec_v1_1.yaml",
+    "spec_content_sha256": "8a5991ef5f1c04a88fd9d404ff965193a4b86b04c4aef7d11f9c57f2417f25d2",
+    "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+    "train_role": "train"
+  },
+  "pool_id": "C149",
+  "pool_nesting_report": {
+    "conditions": {
+      "0NH3_0.85.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "0NH3_0.9.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "0NH3_1.1.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "0NH3_1.15.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "0NH3_1.2.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "0NH3_1.25.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "0NH3_1.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "20NH3_0.85.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "20NH3_0.9.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "20NH3_1.05.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "20NH3_1.2.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "20NH3_1.25.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "40NH3_0.85.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "40NH3_1.1.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "40NH3_1.2.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "40NH3_1.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "80NH3_0.9.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "80NH3_1.05.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "80NH3_1.15.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      },
+      "80NH3_1.2.h5": {
+        "a38_equals_or_subset": true,
+        "b19_subset": true,
+        "c149_fully_in_cache": true,
+        "n_frames": 149
+      }
+    },
+    "counts": {
+      "A38_per_cond": 38,
+      "A38_total_expected": 760,
+      "B19_per_cond": 19,
+      "B19_total_expected": 380,
+      "C149_per_cond": 149
+    },
+    "definition_nesting_ok": true,
+    "n_conditions": 20,
+    "ok_b19_a38_on_cache": true
+  },
+  "pool_size": 2980,
+  "precision": "fp32",
+  "presentations_per_scientific_epoch": 760,
+  "protocol_sha256": "07089fb9eee2e1ac723ab966d41d6a874f30569ec4723ba1f505f189d3bad0a2",
+  "refuse_reuse_s4_profiling_checkpoints": true,
+  "refuse_warm_start": true,
+  "require_eval_mask_payload": true,
+  "run_id": "PIV-T2-unet-s2",
+  "scientific_candidate_sha256": "d7c26dc958abe9f6589e0d22eedc962d4497876917c5a4682aa2a3d2a4a99d69",
+  "scientific_training_authorized": true,
+  "slurm": {
+    "SLURMD_NODENAME": "node3508",
+    "SLURM_ARRAY_JOB_ID": "30791379",
+    "SLURM_ARRAY_TASK_ID": "5",
+    "SLURM_JOB_ACCOUNT": "mit_amf_advanced_gpu",
+    "SLURM_JOB_ID": "30807870",
+    "SLURM_JOB_PARTITION": "mit_normal_gpu",
+    "SLURM_JOB_QOS": "mit_amf_advanced_gpu",
+    "SLURM_RESTART_COUNT": null
+  },
+  "stats_sha256": "678263fb4cb2598350b8fd69a71ce4843f747aa61c19556cf7f0f9c5c3ceac0e",
+  "torch_compile": false
+}

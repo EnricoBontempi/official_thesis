@@ -1,0 +1,138 @@
+{
+  "_arrays": {
+    "normal:30791379": {
+      "account": "mit_amf_advanced_gpu",
+      "partition": "mit_normal_gpu",
+      "qos": "mit_amf_advanced_gpu",
+      "runs": [
+        "PIV-T5-piv-glu-s0",
+        "PIV-T5-piv-glu-s1",
+        "PIV-T5-piv-glu-s2",
+        "PIV-T2-unet-s0",
+        "PIV-T2-unet-s1",
+        "PIV-T2-unet-s2",
+        "PIV-T2-unet-s3",
+        "PIV-T2-unet-s4",
+        "PIV-T4-unet-s0",
+        "PIV-T4-unet-s1",
+        "PIV-T4-unet-s2",
+        "PIV-T4-unet-s3",
+        "PIV-T4-unet-s4",
+        "PIV-T7-glu-s0",
+        "PIV-T7-glu-s1",
+        "PIV-T7-glu-s2"
+      ],
+      "time": "06:00:00",
+      "wall_hours": 5.4
+    },
+    "preempt:30791395": {
+      "account": "mit_general",
+      "partition": "mit_preemptable",
+      "qos": "normal",
+      "runs": [
+        "PIV-T5-ideal-glu-s0",
+        "PIV-T5-ideal-glu-s1",
+        "PIV-T5-ideal-glu-s2",
+        "PIV-T6-piv-glu-s0",
+        "PIV-T6-piv-glu-s1",
+        "PIV-T6-piv-glu-s2",
+        "PIV-T6-ideal-glu-s0",
+        "PIV-T6-ideal-glu-s1",
+        "PIV-T6-ideal-glu-s2",
+        "PIV-T1-unet-s0",
+        "PIV-T1-unet-s1",
+        "PIV-T1-unet-s2",
+        "PIV-T1-unet-s3",
+        "PIV-T1-unet-s4",
+        "PIV-T3-unet-s0",
+        "PIV-T3-unet-s1",
+        "PIV-T3-unet-s2",
+        "PIV-T3-unet-s3",
+        "PIV-T3-unet-s4"
+      ],
+      "time": "2-00:00:00",
+      "wall_hours": 46.0
+    },
+    "normal:31217896": {
+      "account": "mit_amf_advanced_gpu",
+      "partition": "mit_normal_gpu",
+      "qos": "mit_amf_advanced_gpu",
+      "runs": [
+        "PIV-T5-ideal-glu-s0"
+      ],
+      "time": "06:00:00",
+      "wall_hours": 5.4,
+      "migrated_from": "preempt:30791395_0"
+    }
+  },
+  "normal": [
+    "PIV-T5-piv-glu-s0",
+    "PIV-T5-piv-glu-s1",
+    "PIV-T5-piv-glu-s2",
+    "PIV-T2-unet-s0",
+    "PIV-T2-unet-s1",
+    "PIV-T2-unet-s2",
+    "PIV-T2-unet-s3",
+    "PIV-T2-unet-s4",
+    "PIV-T4-unet-s0",
+    "PIV-T4-unet-s1",
+    "PIV-T4-unet-s2",
+    "PIV-T4-unet-s3",
+    "PIV-T4-unet-s4",
+    "PIV-T7-glu-s0",
+    "PIV-T7-glu-s1",
+    "PIV-T7-glu-s2",
+    "PIV-T5-ideal-glu-s0"
+  ],
+  "preempt": [
+    "PIV-T5-ideal-glu-s1",
+    "PIV-T5-ideal-glu-s2",
+    "PIV-T6-piv-glu-s0",
+    "PIV-T6-piv-glu-s1",
+    "PIV-T6-piv-glu-s2",
+    "PIV-T6-ideal-glu-s0",
+    "PIV-T6-ideal-glu-s1",
+    "PIV-T6-ideal-glu-s2",
+    "PIV-T1-unet-s0",
+    "PIV-T1-unet-s1",
+    "PIV-T1-unet-s2",
+    "PIV-T1-unet-s3",
+    "PIV-T1-unet-s4",
+    "PIV-T3-unet-s0",
+    "PIV-T3-unet-s1",
+    "PIV-T3-unet-s2",
+    "PIV-T3-unet-s3",
+    "PIV-T3-unet-s4"
+  ],
+  "_migrations": [
+    {
+      "ts": "2026-12-01T13:56:10-0500",
+      "run_id": "PIV-T5-ideal-glu-s0",
+      "authorised_by": "Enrico Bontempi (2026-12-01)",
+      "scope": "this run only; resume from own last.pt; recipe unchanged",
+      "from": {
+        "array_task": "30791395_0",
+        "slurm_job_id": "30791418",
+        "partition": "mit_preemptable",
+        "account": "mit_general",
+        "qos": "normal",
+        "state": "PENDING (Priority ~15h) then scancel"
+      },
+      "to": {
+        "job": "31217896_0",
+        "partition": "mit_normal_gpu",
+        "account": "mit_amf_advanced_gpu",
+        "qos": "mit_amf_advanced_gpu",
+        "wall_hours": 5.4,
+        "time": "06:00:00"
+      },
+      "snapshot": "/home/bontempi/projects/official_thesis_piv_ops_fix3 (277e38891cc6d14f52d8263d638147d56ddbf4d0)",
+      "training_code_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "resume_checkpoint": "checkpoints/last.pt epoch 552 sha256 483d4073129cceb31fcb6389cc5cb27c63dc07c3e84c6841444108df18ba3c12",
+      "dependencies_rewired": {
+        "30875461": "afterok:30791395_0 -> afterok:31217896",
+        "30791494 (audit)": "added afterany:31217896"
+      }
+    }
+  ]
+}

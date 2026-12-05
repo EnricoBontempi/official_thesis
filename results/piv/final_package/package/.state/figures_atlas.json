@@ -1,0 +1,33 @@
+{
+  "input_signature": "2c47ab8bd022f43cbc3c1222d02f0a7675df8829e9674ff07038abf55d545f4d",
+  "ok": true,
+  "outputs": {
+    "figures/atlas/01_training_curves/atlas_curves_lr_and_best_epoch.png": "e3cb86e4541c227c7685a5b8906d47f8e7637d6a2b96426f756917e3ee365531",
+    "figures/atlas/01_training_curves/atlas_curves_train_loss.png": "edde14be488fe7a4871c49520c3c8261be1e2d0ab98b6005c2a963821b9f09f3",
+    "figures/atlas/01_training_curves/atlas_curves_val_rmse_by_group.png": "420d75b0b790076cc8fe94d5f3a9686ae372d61260dad496529a091d1b422589",
+    "figures/atlas/02_distributions_and_paired/atlas_frame_error_distributions.png": "717b71a89715b04c381f6aaa57b4868fb0a510656f84eef0dc5691f3b9b81c88",
+    "figures/atlas/02_distributions_and_paired/atlas_paired_frame_scatter_piv_vs_ideal.png": "9dc3fd19e35775ba09b96ee59791d24a5bfeb3e7075558129e835fc29bb4877a",
+    "figures/atlas/02_distributions_and_paired/atlas_paired_frame_scatter_unet_vs_glu.png": "5f79835bbc51bf4f57197ee20896a682d08b05e99e8b9b5d7c16ced59a2066f9",
+    "figures/atlas/03_by_condition_and_region/atlas_region_and_bias_breakdown.png": "b39128433f9c05da2cfed5d3a96fe20dba9303d8fc76442a829579b3f22cdfc7",
+    "figures/atlas/03_by_condition_and_region/atlas_rmse_by_condition_seen_vs_vref.png": "ac03be8dd4a30de8da49c7dbddedd0f8363b4eb1733bc9273b7798b7e58b7bff",
+    "figures/atlas/03_by_condition_and_region/atlas_rmse_by_condition_val.png": "d46a4636bfdf5105658bd49e813c8cc12bd2d041b49d9ff089435a22b60de408",
+    "figures/atlas/04_spatial_maps_and_seed_var/atlas_spatial_interseed_variability.png": "95e9f3ba6620c6d2099e6210b7e5197e58d847905d56a2d5974bfcae315d3ffb",
+    "figures/atlas/04_spatial_maps_and_seed_var/atlas_spatial_mean_error_maps.png": "19bccec4297ce220a0227ba1008d24500f1e0a6a9207198d5bc7f8afda94e10f",
+    "figures/atlas/04_spatial_maps_and_seed_var/atlas_spatial_rmse_maps.png": "e5b1cdcadae553964c8b95d05fa1dd97d92760c0221b0621cfe1bbcf8bd0a656",
+    "figures/atlas/05_transfer_and_coverage/atlas_coverage_distance_profiles.png": "f0042a9ba82509b7b41d97f879aec2377bd7fdfee7077a4dec39a5afd6453de9",
+    "figures/atlas/05_transfer_and_coverage/atlas_rej_flag_vs_sub_nodes.png": "d7113e9eb9eb008c4c7a584773152708cf171ff7f81902035e5645aab1194f00",
+    "figures/atlas/05_transfer_and_coverage/atlas_transfer_matrix_hot_iou.png": "3396ae39736afaa79be7d00ced61a28d439191aa307808c0d333829317b4d22b",
+    "figures/atlas/05_transfer_and_coverage/atlas_transfer_matrix_isotherm2100.png": "cec5f97fb9fcbb33faee028adb6f9e8079cbaeaa12c1b216fef3ae80b68ec9ab",
+    "figures/atlas/05_transfer_and_coverage/atlas_transfer_matrix_last.png": "0d9bc4a3fc988cd9b67933330b016317f4a82d4377c838cf9f04df24d7c85407",
+    "figures/atlas/06_case_studies/atlas_rep_val_eval_0NH3_1.05_f1000.png": "b124b9ac959bbddec766577d67ce792252d2814f41909c94f8551ea6d660d31f",
+    "figures/atlas/06_case_studies/atlas_rep_val_eval_0NH3_1.05_f400.png": "61e349333e1f89fbc67ed9c5bbf5e058fd75169d180f84915cb9fd0bc0b3a188",
+    "figures/atlas/06_case_studies/atlas_rep_val_eval_20NH3_1.1_f1000.png": "b158ef5ee323f5c98743ed4a6b6ec8418aa3b49c900acd7729f8326764b0dc53",
+    "figures/atlas/06_case_studies/atlas_rep_val_eval_20NH3_1.1_f400.png": "792f70037cc7fced0bce64d7b333c709ae4ac0392c9dd301c390329e53857625",
+    "figures/atlas/06_case_studies/atlas_rep_val_eval_40NH3_0.9_f1000.png": "f459db006b308fcbecc2ed989550355810435a78d3bdaa672474318cdd6c7650",
+    "figures/atlas/06_case_studies/atlas_rep_val_eval_40NH3_0.9_f400.png": "9777701a63f0259d55c4cf90d82293fe4343fb79b2da2e1a1d3d036c67ece741",
+    "figures/atlas/07_compute_and_status/atlas_compute_gpu_hours_and_preemptions.png": "8f0fec1ad8a52e158acacd7bf3811174e476d9fb15278b7e0071599243bc769d",
+    "figures/atlas/07_compute_and_status/atlas_eval_walltime_by_config.png": "4190c873ee8e2881be96ff4f66c9521f6c62cf93eda9b7cd622ff3c875ca361f",
+    "figures/atlas/07_compute_and_status/atlas_run_status_matrix.png": "a312c73c141136db81df31bbe4a8eb3ba33702bd9b33794d45223fa9ad8438b2"
+  },
+  "stage": "figures_atlas"
+}

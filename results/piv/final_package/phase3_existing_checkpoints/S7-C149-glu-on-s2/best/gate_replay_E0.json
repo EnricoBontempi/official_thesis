@@ -1,0 +1,75 @@
+{
+  "all_pass": true,
+  "max_abs_delta_K": 0.0017995261678365182,
+  "n_expected": 6,
+  "n_within_tolerance": 6,
+  "rows": [
+    {
+      "delta_K": 0.0014562619335976024,
+      "n_frames": 220,
+      "r0_macro_rmse_K": 49.33134646184965,
+      "reference_present": true,
+      "replica": 0,
+      "role": "seen_train_eval",
+      "run_id": "S7-C149-glu-on-s2",
+      "s7_reference_rmse_K": 49.32989019991605,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 0.00105687089580897,
+      "n_frames": 220,
+      "r0_macro_rmse_K": 48.55129697790777,
+      "reference_present": true,
+      "replica": 1,
+      "role": "seen_train_eval",
+      "run_id": "S7-C149-glu-on-s2",
+      "s7_reference_rmse_K": 48.55024010701196,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 0.0017995261678365182,
+      "n_frames": 220,
+      "r0_macro_rmse_K": 48.49335442212751,
+      "reference_present": true,
+      "replica": 2,
+      "role": "seen_train_eval",
+      "run_id": "S7-C149-glu-on-s2",
+      "s7_reference_rmse_K": 48.49155489595967,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 0.001377140062110982,
+      "n_frames": 123,
+      "r0_macro_rmse_K": 43.47226426049744,
+      "reference_present": true,
+      "replica": 0,
+      "role": "val_eval",
+      "run_id": "S7-C149-glu-on-s2",
+      "s7_reference_rmse_K": 43.47088712043533,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 0.0011924337665689677,
+      "n_frames": 123,
+      "r0_macro_rmse_K": 43.534922547260386,
+      "reference_present": true,
+      "replica": 1,
+      "role": "val_eval",
+      "run_id": "S7-C149-glu-on-s2",
+      "s7_reference_rmse_K": 43.53373011349382,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 0.001686017001176765,
+      "n_frames": 123,
+      "r0_macro_rmse_K": 43.60971178569135,
+      "reference_present": true,
+      "replica": 2,
+      "role": "val_eval",
+      "run_id": "S7-C149-glu-on-s2",
+      "s7_reference_rmse_K": 43.608025768690176,
+      "within_tolerance": true
+    }
+  ],
+  "tolerance_K": 0.05
+}

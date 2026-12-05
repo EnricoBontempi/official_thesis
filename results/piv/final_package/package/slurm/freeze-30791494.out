@@ -1,0 +1,1 @@
+audit ok: runs=35 training={'plateau': 34, 'budget_exhausted': 1, 'frozen_external': 0, 'incomplete': 0, 'failed': 0, 'missing': 0} eval={'complete': 69, 'same_as_best': 1, 'incomplete': 0, 'failed': 0, 'missing': 0} strict_complete=True

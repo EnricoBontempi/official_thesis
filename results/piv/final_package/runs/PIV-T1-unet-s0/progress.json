@@ -1,0 +1,22 @@
+{
+  "best_val_epoch": 1200,
+  "best_val_metric": 25.567838458695338,
+  "early_stop_bad_evals": 8,
+  "early_stop_ref_metric": 25.585373004444374,
+  "elapsed_s": 646.6070709000342,
+  "epoch": 1200,
+  "epoch_mean_loss": 0.00035551298305539316,
+  "family": "sparse_unet",
+  "last_train_loss": 0.0004971086164005101,
+  "lr": 1e-05,
+  "mask_epoch": 1199,
+  "samples_seen": 912000,
+  "status": "running",
+  "stop_reason": null,
+  "tf32_policy": {
+    "allow_tf32": false,
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false
+  },
+  "update": 114000
+}

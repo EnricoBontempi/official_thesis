@@ -1,0 +1,75 @@
+{
+  "all_pass": true,
+  "max_abs_delta_K": 1.4210854715202004e-14,
+  "n_expected": 6,
+  "n_within_tolerance": 6,
+  "rows": [
+    {
+      "delta_K": 1.4210854715202004e-14,
+      "n_frames": 220,
+      "r0_macro_rmse_K": 41.933719125320835,
+      "reference_present": true,
+      "replica": 0,
+      "role": "seen_train_eval",
+      "run_id": "O-C149-off-s0",
+      "s7_reference_rmse_K": 41.93371912532082,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 0.0,
+      "n_frames": 220,
+      "r0_macro_rmse_K": 41.884543059639654,
+      "reference_present": true,
+      "replica": 1,
+      "role": "seen_train_eval",
+      "run_id": "O-C149-off-s0",
+      "s7_reference_rmse_K": 41.884543059639654,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 7.105427357601002e-15,
+      "n_frames": 220,
+      "r0_macro_rmse_K": 42.13923624572884,
+      "reference_present": true,
+      "replica": 2,
+      "role": "seen_train_eval",
+      "run_id": "O-C149-off-s0",
+      "s7_reference_rmse_K": 42.13923624572883,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 7.105427357601002e-15,
+      "n_frames": 123,
+      "r0_macro_rmse_K": 39.02924572787952,
+      "reference_present": true,
+      "replica": 0,
+      "role": "val_eval",
+      "run_id": "O-C149-off-s0",
+      "s7_reference_rmse_K": 39.02924572787951,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 7.105427357601002e-15,
+      "n_frames": 123,
+      "r0_macro_rmse_K": 40.38216845163612,
+      "reference_present": true,
+      "replica": 1,
+      "role": "val_eval",
+      "run_id": "O-C149-off-s0",
+      "s7_reference_rmse_K": 40.38216845163611,
+      "within_tolerance": true
+    },
+    {
+      "delta_K": 0.0,
+      "n_frames": 123,
+      "r0_macro_rmse_K": 40.061518871789026,
+      "reference_present": true,
+      "replica": 2,
+      "role": "val_eval",
+      "run_id": "O-C149-off-s0",
+      "s7_reference_rmse_K": 40.061518871789026,
+      "within_tolerance": true
+    }
+  ],
+  "tolerance_K": 0.05
+}

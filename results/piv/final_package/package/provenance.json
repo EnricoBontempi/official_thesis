@@ -1,0 +1,729 @@
+{
+  "allow_partial": false,
+  "authorized_roles": [
+    "seen_train_eval",
+    "val_eval"
+  ],
+  "checkpoints_provenance": [
+    {
+      "checkpoint_epoch": 550,
+      "checkpoint_file_sha256": "9b0e25a5eef4beb193101f8e21bd8d85098497c41707dab3ccfcbb2d43aea4bb",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "b37f3e05ddec14ba2d6a3eb01771d39c3dd803debc74242edd01b0c5893229b0",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T5-piv-glu-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 1060,
+      "checkpoint_file_sha256": "0a460c743c0f6012269cbc31442b033eb66dd5a5432306dc9f8b7818288253f4",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "0bb7718686091f8e16d5857e7659d606a648d703e87b49ff3b0005f3c1ec87fd",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T5-piv-glu-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 600,
+      "checkpoint_file_sha256": "56461befddac162f3ae975f58520a6dc8be5fcecbfbe781de87cf04349e542af",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "04fbf2386b6f18f293af7b1df70e903e8916af51511c683675f5220e69f37ed6",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T5-piv-glu-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 990,
+      "checkpoint_file_sha256": "3541d14a2c1dd06fae129cd917b94486e08427ff4278872129610a6f6a823bbe",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "728fc75a5599195665d762648baefff6d271dc559a914d66b6ba2340ffef55e3",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T5-piv-glu-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 520,
+      "checkpoint_file_sha256": "3e6d5b70450dc9901c4385414cde55ca168d034a66078dea5aadeb14dc3062ce",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "2cb1c9f54da5450809ebc841a305d9d51f3e2d9d693ad438fa92ac897ea592d8",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T5-piv-glu-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 920,
+      "checkpoint_file_sha256": "31533f1f6196432c7e0b491ccc646c552793c2c77e38b5f7b94c9d0b940db561",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "a8bc2e04e34871afe64ebfeafacd60eec725d30ae40c50a72aa8892af5e859b4",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T5-piv-glu-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 590,
+      "checkpoint_file_sha256": "dd4ef1699cc21afc9310d7ba9c469bd302a2c0401f07688b9c6ad85e7d160eb4",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "3b5ea1eff7b017ddf6be8c9805427cda6a97bbc843d181ae9c8a16b115cfd805",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T5-ideal-glu-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 980,
+      "checkpoint_file_sha256": "d2215dcfd8c07250fbeeed9ef63b9e312b944d62bfcd752c9470feba939685a9",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "dacccfdbd87de5edd20a9ef9b9811b27cdd3c5877ff612c1218a8a6978cb01ba",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T5-ideal-glu-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 430,
+      "checkpoint_file_sha256": "d34d9054adb570502b3b8b2ef67c974d41e2264acd080eeedceb56d7d0fb516a",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "c86ad4d5405dd1a2c8cd3ffd1100f120bc4d2bc71d0a8226e3b6d6ef8a789f32",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T5-ideal-glu-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 820,
+      "checkpoint_file_sha256": "2efe2397098fa07b0c6557664268ff2324307602d38e87df452a7a2804afb538",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "20f92a84d82d9b2c2284d63e78878a77c5bd1dbf90dd83921d5527d4011701e1",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T5-ideal-glu-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 610,
+      "checkpoint_file_sha256": "382fc28bdca7f0317097518641ac520bb89418450215c3d97079e8ca1ded1f50",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "2c02376baf234eb98d6a9646ab53f81231ef0ecd8a21c7e780293feac16b652d",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T5-ideal-glu-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 1010,
+      "checkpoint_file_sha256": "e612c583c6ad15817542c9eca1ed001b016dc41a8fe5f453eabb2aabc15f3dd8",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "42f99f6d356a13bf3de1843303b67570bec68a80880b9e875decbc3ae1798564",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T5-ideal-glu-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 370,
+      "checkpoint_file_sha256": "2ecf0fddbe98ee53f39b6915f4ab4f8708558c301376f1184a87a66ceb378f73",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "3131b7612b52b73660a87ef15070d0724dca17ff427e51c79d524156369cf9e7",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T6-piv-glu-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 810,
+      "checkpoint_file_sha256": "4a0d9ae9ba161e2536d14567e860c0ac56f1b3a9e7643378bf0ba79bbc6cb0fe",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "2e42a75ab0c65f043d1134b8ebc363aa31e1b3e82beb88cd6b2b37f4d3f98c9a",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T6-piv-glu-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 560,
+      "checkpoint_file_sha256": "8b49aa7bca84e3dc40614c6f8f4a056b5f47a4e5b5ea804e0815d35fa9d032a8",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "2b6ee6b2ddf2932557925a1105c124c863692cc826bebfaf2fb4b516fac89737",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T6-piv-glu-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 1010,
+      "checkpoint_file_sha256": "965e3385ee058bb16a79a2126ec1e1db2a0cf591d1a27fe9257188e4c8389db8",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "109a7a1d71ce53c0100d19374de52f3186b5b1c3553f9a13dfe0a8cbe66b769d",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T6-piv-glu-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 150,
+      "checkpoint_file_sha256": "e43a2478672eab6c349aaf972cf76edda14515f19791a68ff03f245b9c1d05c7",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "ab4dc121e8cb07f9fccd0755acb38ce5c5c1fc31ffd6a0f39323c9cf2818a58b",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T6-piv-glu-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 720,
+      "checkpoint_file_sha256": "25dc4c86bc1dafb5223ae05ef9ee74ea0dc3e9222e5363100cb3b0db1f704ab2",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "7b28bcb0514e0f082bef6cd3c5dace14a76d8bb39224703cda1e300d5ff7850c",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T6-piv-glu-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 370,
+      "checkpoint_file_sha256": "02c3c6771c77266a0dd8f9d3a0a4571c4ceeda635dd08f7d22e116f242510491",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "ce832e581033e896d91480d8a6f30ed1c403420651355d92a08090b8dfec50f3",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T6-ideal-glu-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 820,
+      "checkpoint_file_sha256": "fa40c6d8ebc718b6e5b104df52f3828bd2e9dfd925ef9bbef2a55aa6bd764186",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "e0a56e118531841a5c32726ff5e91f27877868a3fdfa5befc7d7bf0d0cd51d9e",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T6-ideal-glu-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 310,
+      "checkpoint_file_sha256": "889518d9e6e243ac2fad351436274f1ece393f369028936284e998b537922512",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "0d4960b2d2ce0ef5b3aaf3fb23ed9fd9479d61ce1310662a33ebb48f03a73340",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T6-ideal-glu-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 810,
+      "checkpoint_file_sha256": "28b08d2527d5a1bf06cea09e35f19690aa4a3a0d42fad960033a775420fb753a",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "dd727b5fe580bd517fd437e3430ab0274c655b8752c88e7e13a3d6d9a3a4dcd1",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T6-ideal-glu-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 310,
+      "checkpoint_file_sha256": "2c20aefceab38dc57ad4b238a6a6a43dc1eff8fc38a94416b4eb6d048240e4f3",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "4df47f5b3b492a1b4d3996f1419182c24315047dd4dc4499ead299adc0f9201d",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T6-ideal-glu-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 760,
+      "checkpoint_file_sha256": "cbc3b0c01e8e6a80103e6ce1acca3dbefac97501590227668e297bb359f2bf1b",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "e11302bf5ee8b4ac29a8cd112943bf091cd79a791fd800a7c7109c697faca568",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T6-ideal-glu-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 500,
+      "checkpoint_file_sha256": "fa576f4cd82d67ab96b1906fe79e89fdce4a904d790c5684275326e04ed5d151",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "7a317c3b9904afa98b7409da9fd975d901e211b35f3882a79db3b88b3fee4a85",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T7-glu-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 950,
+      "checkpoint_file_sha256": "a7ebe6ad31e110c999127679736cfd892cd0be3f69f6e3f9e94126340ca9101c",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "1b06c4e16649d0c5f05c887fd1493df1549db44a32212c3126278a5cd89079d5",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T7-glu-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 540,
+      "checkpoint_file_sha256": "26481e02a7a31e3863f852e983001b47a2401a6de2e34904ec1afa235113d0bc",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "fb62d1635ebc542700439716ae89cf3e095d783a9f6e26680538f675ca547661",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T7-glu-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 870,
+      "checkpoint_file_sha256": "d5b2e6c1b3abf89911bc457098a1b24785752c23cfc4e7f3a241be54996187ff",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "56adc74d2e3463d5a7c2249349c87406c4accfbf34a04515da97895524f8c73a",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T7-glu-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 630,
+      "checkpoint_file_sha256": "1edb87702a5218354425ff2216564f3a0843f1df7bd499a1d2386b3c638aa391",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "6a3bb2937f537cd3c7d0435c3ec83cb3649b3e816ea6cd3998df56f66b9ce2ef",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T7-glu-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 1080,
+      "checkpoint_file_sha256": "a5beb3135d52c9d261fd90f37175100ff055914b14631672eeb8293c575c86b9",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "7b80373cbb5ae2751d190ac4910a85bcb280e38d2a19d9b4f3f01a0e2574e8e3",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T7-glu-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 410,
+      "checkpoint_file_sha256": "9f8157f5be2ddd91f723e9c3b32688bd81ba542ba7ca895d77f14b133f2028b1",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "5878fbaceda049efb132cfc2f9279330487523f76202c7c9258bf413397e2a78",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T2-unet-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 920,
+      "checkpoint_file_sha256": "1e105d6d90aaf88dfd68faa338f73e86dfab613e0c99bc2ace731972d0b230ab",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "41bdc1165f4b943d7d77bec39f3970410e1e3cc53fbf6dd78b3f24030739daf6",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T2-unet-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 370,
+      "checkpoint_file_sha256": "f916ef8124c9884fbb490d0a4ecae2d5733f1d21d800c52e06405ea6ced318a5",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "2a422f81a9463ee10a2e576bf38297b4327d3a785a19eb76af12cea62eb2c941",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T2-unet-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 810,
+      "checkpoint_file_sha256": "98a83e757f871e82611396359645f4387572dbbf1121e18572de49da8b0c496f",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "1e624151dd46f3c041490cae85e7d07475d691ba6b688100f2dc3c7cf3014746",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T2-unet-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 200,
+      "checkpoint_file_sha256": "6a8fbf6c9f32a9b05ba19dd9076605ec0ae52d0d80c27636804bed41ffe347d3",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "31b85bbd1d1f44d7cd6873c06ab80ad8951638dffa3105f3d8e50261959c3b27",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T2-unet-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 710,
+      "checkpoint_file_sha256": "c61cdc20850fa370cd55575d23dd573dee6478be7bfa77ddb99170ef8c36897d",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "8b93de8b145c413bf02273a181af1d95fddb2321ab7cc7743859256e9a21bd11",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T2-unet-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 310,
+      "checkpoint_file_sha256": "6900d17988db5438685440f5e341b602d05ac0d9cf988cde62506cd13298b2c4",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "ff7a0085f221de43001557630eeeb9df4cd72f091bcfdf44a1bf76cbaef4c4fe",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T2-unet-s3",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 820,
+      "checkpoint_file_sha256": "7dde92446b4608baf29a8ce03ade758df2f7001993affe87ffcb931220481007",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "85247b25f68dff3d0f848d55774823b46feb8a9cf168417ced8e93dbf3e88773",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T2-unet-s3",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 330,
+      "checkpoint_file_sha256": "573fee5bd317df0dfa6b3b2fa3785f4effaa7650fc5b682d9ad8720dccbd2d64",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "6125f3c58673ba11e37498143ffb62449f71bd7671b2dd0ee54bd38f69dfbc6b",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T2-unet-s4",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 840,
+      "checkpoint_file_sha256": "c1fbfa757372a9276344e3eb64ab9dc30a2f6d1e0e94a020f870593553440af9",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "1921b1446d3d6fe036fa8ebb4f6dd39d77eae136b5830ce676d03b3b71c92b9b",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T2-unet-s4",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 1200,
+      "checkpoint_file_sha256": "8c5d659d1240916bde3cd312c101b8f857de7782848d1c82f7eaca06e48e215a",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "3b8fd0fb08de311c1033643c38ad979c96757b1d49f6c6004cdc807566e13492",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T1-unet-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "b2749c31af54b850d2e410d57929ed1458452fe3"
+    },
+    {
+      "checkpoint_epoch": 1200,
+      "checkpoint_file_sha256": "8c5d659d1240916bde3cd312c101b8f857de7782848d1c82f7eaca06e48e215a",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "3b8fd0fb08de311c1033643c38ad979c96757b1d49f6c6004cdc807566e13492",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T1-unet-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "b2749c31af54b850d2e410d57929ed1458452fe3"
+    },
+    {
+      "checkpoint_epoch": 1030,
+      "checkpoint_file_sha256": "dbbcb9597b576f69772b80e261456b850c76b30ed15820cb67f3dfb73d9b0655",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "8b27d97aa9b78aa1bd7572cdbaf913982c08b9a4e3db6f839793e267bd79ca40",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T1-unet-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "b2749c31af54b850d2e410d57929ed1458452fe3"
+    },
+    {
+      "checkpoint_epoch": 1180,
+      "checkpoint_file_sha256": "286efe8ce24ac7e173b1c1f4bc1dd00b5a0c3218ac28a6050b29751044748e96",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "2568c3583176c80c471ee0cc880abc4e9f32b7b3351e1dfb3f6fb4936dc1c796",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T1-unet-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "b2749c31af54b850d2e410d57929ed1458452fe3"
+    },
+    {
+      "checkpoint_epoch": 620,
+      "checkpoint_file_sha256": "97246a6199cfd67b45a13ff8aacf846d9b9c89946ce68c93e1c4d2eaf34fc28c",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "701f28918451e3b8343a79559cf53473a0c211feca202edd862906029c35d93a",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T1-unet-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "b2749c31af54b850d2e410d57929ed1458452fe3"
+    },
+    {
+      "checkpoint_epoch": 1010,
+      "checkpoint_file_sha256": "dc2e03aaf8bd633ffe01924f0e777599d64d81cd1c6f598324e27821b54b8372",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "81cc6bfa30467c4a80ecf5179f5831c84583cc1337cc92fba5c3005310e91225",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T1-unet-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "b2749c31af54b850d2e410d57929ed1458452fe3"
+    },
+    {
+      "checkpoint_epoch": 280,
+      "checkpoint_file_sha256": "96a5e813b855857bab95a83c21fd93374328b6b9e664c1e9e96abcd4235cde5a",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "7c7b16f64ad4e4bd95bfda73d30f226f07a6f01f0c67aae405a835134f31c627",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T1-unet-s3",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 790,
+      "checkpoint_file_sha256": "ac79d16175665c24421ba12742b42db98dd20e806162d542c98607972703d7f5",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "d8b1a54e8073b0af2362705154409eb32de67856f9213c415350613aeb6f9fe2",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T1-unet-s3",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 400,
+      "checkpoint_file_sha256": "460e7ab851f6ca78f7f5834b60f2c2412fa11642b6eb41095600c9988eef82dd",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "3ec306008b468d9bed35974a7e49d38cf807bd7eff2696de73f4af44b805a9dd",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T1-unet-s4",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 850,
+      "checkpoint_file_sha256": "b9cd0a1d43d5618425dd1b5601a088f6a3a8aa0b65a6d6ca00b568401b42e1d0",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "98ba8bf8953f9c052ed0a331ae2764d6263288d98e1af5ade1b06baa19a207ed",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T1-unet-s4",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 220,
+      "checkpoint_file_sha256": "1f02e409e8133814c75984169bd2839b12f7a507f1d24041a6822d88225396d8",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "085fdc306a3e61ef49c90e95d93c0254a5afe657121995b826dc86a06448a257",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T4-unet-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 670,
+      "checkpoint_file_sha256": "af04f7e1fa4f1caf659f110dcd90a57f4510a433d9817c671fce13aae2e9e94f",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "14af8432e1847a993ad2062495673c3fcd9317df065a3d357e221bbf44212e33",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T4-unet-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 200,
+      "checkpoint_file_sha256": "bc99401ecdc0764c6839143e809ef042612dcd3fca85cfad4f68897226d74e6a",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "d4094ce2e39dae69c7875d266df5ac0628634bc69c5cad2530f4bb608898828e",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T4-unet-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 770,
+      "checkpoint_file_sha256": "cad67bcb1be4bedd1d42cac3ab751317b225f0a4d6bf85e2ae9ada7b601082ff",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "a85bd975efe9f2657295bde20b3c302c46ced577c3e690ff75f93788de74be9b",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T4-unet-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 200,
+      "checkpoint_file_sha256": "39872dc7970f409476dd3d470873e6857ae2185c4309040b7a21f22bf798110b",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "f6f18c55d5c00c2bdefc0f6c6b8b9216c7d23842635a109a15fde4c71e318d1d",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T4-unet-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 770,
+      "checkpoint_file_sha256": "98cea8be55e2ea990ed166ce20b73344765d0065ea90883df77fa8311227bb15",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "463c47379b025e4fa253ad0ef5a9bf4caaabc3afbbf9bdb546bd7cd249f2e438",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T4-unet-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 180,
+      "checkpoint_file_sha256": "688298d40f90e209995a4a97ad0a368679ec3167011f163265787bf583f538a6",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "63a8c169a6521faaf2b80402d6603793f538fe9220ce1468c6c5f8ca78bb0b3a",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T4-unet-s3",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 750,
+      "checkpoint_file_sha256": "5c654ca187a2d4974c0ae4b48ab02bb39dad90b02d1bdae39022301e4da7fc13",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "ee28fa4b7b8713a287b6158e1ef28eb61dbf0420a1107d26953e24c734313218",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T4-unet-s3",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 120,
+      "checkpoint_file_sha256": "684dc9b2e3e322b7efd8e03842edf593d69565ba0a3af28b1bea7e9ab0b50595",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "0a0888a9f52a25583dcd35cce4f111d79534c7c950b63f61808a4551cbfe74d2",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T4-unet-s4",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 690,
+      "checkpoint_file_sha256": "5a72f6845ae0e4e05e5a52182098b077dea961ef0bb1a27bd14429714513a5f4",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "6f315f480022fee1c8a615d70b6b7bd4e9f548389d8d2cb9dbd4f437fb36859a",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T4-unet-s4",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 180,
+      "checkpoint_file_sha256": "b8da8f1940a46a5775274e7841485d75c9ab13826bd2b36b91e9503333c9ed21",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "afac12c702d56efe0c7d11b08723297c422d18902b3582edf199a773d56f75bb",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T3-unet-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 750,
+      "checkpoint_file_sha256": "a8ad315f24b3cafc0e24d0c3ac686c3c0cda88ba21daee950cafdaaffdf84d43",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "6371f955899285001102062e37e314b0fa594df4487ae3caae0c525d6723c720",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T3-unet-s0",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 200,
+      "checkpoint_file_sha256": "04619966a6fe4ff190c3f454bc95da7fb683780398276446e9044b4249f12965",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "5873f3dbec2a7d938b906dc7291b12ae2ae7b41040aaeace794e3410ed009e50",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T3-unet-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 710,
+      "checkpoint_file_sha256": "6276c758c6e9e24c07b5f261b99379dad3c4a57882d42771f53b35a9d8f63dfa",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "a2b5ad01ffa0ab0fbd3403b373428563b05ad5aeefa2e7a28f059ea6daba5d50",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T3-unet-s1",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 200,
+      "checkpoint_file_sha256": "d53403ac0205779e239dc20a275f901e3634251a1265c1c2098bc1f7fe7da3f9",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "211dbe2ad9d81c7cf46cb7e3a4210fb4833945c2706e8f592fb202e2739a25c0",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T3-unet-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 710,
+      "checkpoint_file_sha256": "e18cad85c3ce07a54ab03afd8f368604586163ffdca07b69e15cd3e4de69ad3b",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "12061173e1d97bf5089d08ef4a85376c0206ecb6f87bdaa5afaead2f946bc33b",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T3-unet-s2",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 190,
+      "checkpoint_file_sha256": "969311ae62384aec67917a86116b737355060fcc84894e52dc4b4a818fe330b5",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "65da5a451530889abe763d4b9b56c48daa2bdaaf3c7140dee377b0879b3cc525",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T3-unet-s3",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 760,
+      "checkpoint_file_sha256": "c4b759ca7234c310cf0154196793447a94e3e27cc82e158a79a007d2601f206c",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "58df830993c9f37ed8f7b76192f28a56aa402cf3ae78defd678dd148cdcf3c47",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T3-unet-s3",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 220,
+      "checkpoint_file_sha256": "cfef95db92ea6c3f6d80a09262d0102135f4b4ba30c98949047242335a33d21d",
+      "checkpoint_kind": "best",
+      "checkpoint_weights_sha256": "a34896482e0b8896d908be69d9e75c12b26bda3cdba7a059134108b1a0167f02",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T3-unet-s4",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    },
+    {
+      "checkpoint_epoch": 790,
+      "checkpoint_file_sha256": "a148f742f39e35d31d63038189b01a9adcd7ad31747a4a3222dad6da75985211",
+      "checkpoint_kind": "last",
+      "checkpoint_weights_sha256": "4234ec774b0d4adb3c6297a72360557e215f317ae8ed8df82434dae86cbbbcd2",
+      "eval_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+      "run_id": "PIV-T3-unet-s4",
+      "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+      "training_git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7"
+    }
+  ],
+  "code": {
+    "git_branch": "HEAD",
+    "git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7",
+    "working_tree_clean": false
+  },
+  "expected_replicas": [
+    0,
+    1,
+    2
+  ],
+  "manifest_path": "/orcd/home/002/bontempi/official_thesis_piv_runs/_ledger/piv_manifest.json",
+  "manifest_sha256": "4fe4191342399a2a0065e5dbd38c91f4d0b46a743fc4f0c1979b5ed3418d7f1c",
+  "normalization_stats_path": "data/manifests/train_norm_stats_month2_fit.json",
+  "normalization_stats_sha256": "678263fb4cb2598350b8fd69a71ce4843f747aa61c19556cf7f0f9c5c3ceac0e",
+  "observation_spec_path": "configs/observations/piv_observation_spec_v1_1.yaml",
+  "observation_spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+  "schema": "piv_postproc_provenance_v1",
+  "scientific": true,
+  "strict_complete": true,
+  "warnings": []
+}

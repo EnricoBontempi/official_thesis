@@ -1,0 +1,15 @@
+{
+  "input_signature": "26e30f6623a29c2c4b6ab4990e03b81a2c1f11dc6c853b2561fa45a868b78bf3",
+  "ok": true,
+  "outputs": {
+    "figures/main/figM1_campaign_overview_best.png": "c481f6cb5fd1e407cc9795e8604cebe7e1e0207a91ad451c57e761eea3d19bce",
+    "figures/main/figM2_confirmatory_contrasts.png": "a7c533a12f606fe21567f88e66e5b679e760a160827ac9e78510f29190ef0e5b",
+    "figures/main/figM3_transfer_matrix_best.png": "c80874f5427d20bc1d2667c9599015ab322901c7a57d3e3d5cf79ad79b22eb45",
+    "figures/main/figM4_b_positions_and_distance.png": "884308602a6fb84cfdaf2004879c5689df6ce40360b3dfee8ba40ffd7a10a44d",
+    "figures/main/figM5_sensitivities_forest.png": "050cff34368269fca9b61936c952f6db7f8a75814df63bafc0fa42958cc89657",
+    "figures/main/figM6_thermal_regions_and_isotherms.png": "097bb5005b678e12b0adbcf974a9049c053ecc1a3d4cfc9e43c4d67d0f682b56",
+    "figures/main/figM7_representative_fields_common_scale.png": "dad6ef9e9a8b024423ea482a5c5e1f83a7f42124eaed2200bab21f0b8aa5bad8",
+    "figures/main/figM8_best_vs_last_and_glu_bridge.png": "cbc766e5d2a4c0f5dfdf891d346ff8c96a81930d829e974397ca20a77b52200d"
+  },
+  "stage": "figures_main"
+}

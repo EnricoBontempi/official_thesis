@@ -1,0 +1,4 @@
+self.retain_cls is True ! 
+self.retain_lat is False ! 
+[2026-11-27T21:34:34-0500] piv_phase3 E0 replay gate all_pass=True max_abs_delta=0.0008965413760861907
+[2026-11-27T23:15:13-0500] piv_phase3 done {'computed': 234, 'skipped': 0, 'out_kind_dir': '/home/bontempi/official_thesis_piv_phase3/S7-C149-glu-on-s1/best'}

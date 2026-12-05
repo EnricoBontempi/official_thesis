@@ -1,0 +1,3 @@
+{"array_job_id": "30791395", "submitted_at": "2026-11-28T01:04:08-05:00", "git_sha": "1b3012da4cfc464d2b48284edd25ca3e7a941cb7", "tip": "/home/bontempi/projects/official_thesis_piv_run", "pool": "preempt", "partition": "mit_preemptable",
+ "account": "mit_general", "qos": "normal", "time": "2-00:00:00", "wall_hours_per_attempt": 46, "array": "0-18%4", "runs": "PIV-T5-ideal-glu-s0 PIV-T5-ideal-glu-s1 PIV-T5-ideal-glu-s2 PIV-T6-piv-glu-s0 PIV-T6-piv-glu-s1 PIV-T6-piv-glu-s2 PIV-T6-ideal-glu-s0 PIV-T6-ideal-glu-s1 PIV-T6-ideal-glu-s2 PIV-T1-unet-s0 PIV-T1-unet-s1 PIV-T1-unet-s2 PIV-T1-unet-s3 PIV-T1-unet-s4 PIV-T3-unet-s0 PIV-T3-unet-s1 PIV-T3-unet-s2 PIV-T3-unet-s3 PIV-T3-unet-s4",
+ "gres": "gpu:l40s:1", "cpus": 8, "mem": "64G"}

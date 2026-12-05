@@ -1,0 +1,8 @@
+{
+  "n_budget_exhausted_runs": 1,
+  "n_runs_total": 35,
+  "note": "budget_exhausted runs are valid 1200-epoch artifacts included and labelled separately (hollow markers); they are NEVER declared converged.",
+  "ok": true,
+  "scientific": true,
+  "strict_complete": true
+}
