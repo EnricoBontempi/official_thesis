@@ -2,7 +2,7 @@
 
 **Data:** 25 novembre 2026  
 **Missione:** `mese3/02_virtual_piv/`  
-**Stato:** step 1 completato e approvato da Enrico il 25 novembre 2026 (America/New_York): [scheda integrata Sciacchitano](step1_sciacchitano.md). Step 2 da avviare con prompt concordati nella chat di missione.  
+**Stato:** prima campagna completata, consolidata e revisionata al 4 dicembre 2026 (America/New_York). [Risultati consolidati](risultati_consolidati.md); [pacchetto definitivo](../../results/piv/consolidated_package/package/INDEX.md). TEST chiuso e training condizionati non eseguiti.
 **Base organizzativa:** branch `plan/month3-missions`, struttura iniziale `d30ec497`.
 
 ## Obiettivo e collegamento con la tesi
@@ -16,6 +16,12 @@ Il punto di partenza è RealPDEBench: campi LES della combustione, osservazioni 
 Lo studio precedente, seguito dalla [missione 00](../00_chiusura_studio_degradazioni/README.md), ha introdotto rumore e lacune sintetiche, consultando anche EngineBench. È una base preliminare: non ha qualificato una configurazione PIV del combustore e non includeva filtraggio spaziale o campionamento regolare. I risultati e i 30 specialisti restano nella loro campagna separata.
 
 ## Organizzazione e avanzamento
+
+**Stato al 4 dicembre 2026 (America/New_York): prima campagna completata, consolidata e revisionata.** Il modello virtuale di osservazione PIV v1.1 è implementato e qualificato; sono conclusi i 35 training principali e le valutazioni best/last, incluse le integrazioni T7 su E0 e U4/U6. Sono disponibili il [rapporto consolidato](risultati_consolidati.md) e l'[indice del pacchetto definitivo](../../results/piv/consolidated_package/package/INDEX.md). La [verifica finale indipendente](https://github.com/EnricoBontempi/official_thesis/blob/6e2658dff8ee8628a60db13c1bd0b2af32a4cdef/mese3/02_virtual_piv/chiusura_consolidamento_neon.md) ha confermato le correzioni numeriche, di provenienza, accounting e figure; le rettifiche testuali residue sono recepite nel rapporto.
+
+I risultati sono di sviluppo su `VAL123` e `seen220`, con T LES come riferimento. **TEST resta chiuso; i training condizionati T8–T11 non sono stati eseguiti e richiedono una decisione successiva.** Restano dichiarati i limiti su orientamento, risoluzione LES e rigetti non calibrati in fiamma. La chiusura riguarda questa campagna e il suo modello PIV documentato, senza validazione sperimentale della T.
+
+Il piano in cinque step sotto è conservato come protocollo originario; lo stato finale è riportato qui e nella checklist conclusiva. Le formulazioni al futuro descrivono la sequenza concordata prima dell'esecuzione.
 
 Questa chat è il punto di coordinamento della missione 02: il coordinatore prepara i prompt, Enrico avvia gli agent e riporta le consegne, poi si discutono evidenze e decisioni prima del passo successivo.
 
@@ -178,10 +184,12 @@ Gli output degli step saranno creati nella cartella della missione quando prodot
 - [x] Obiettivo e sequenza in cinque step concordati con Enrico.
 - [x] Roadmap preparata per la pubblicazione sul branch di pianificazione.
 - [x] Step 1 — Lettura di Sciacchitano, confronto delle tre schede e approvazione di Enrico: [consegna](step1_sciacchitano.md).
-- [ ] Step 2 — Preparazione dei prompt e avvio dei due scouting paralleli.
-- [ ] Step 3 — Verifica sui dataset e sintesi.
-- [ ] Step 4A — Scelta dello scenario e approvazione del contratto.
-- [ ] Step 4B — Implementazione e qualificazione delle osservazioni.
-- [ ] Step 5 — Definizione ed esecuzione della valutazione; eventuali training da decidere.
+- [x] Step 2 — Scouting letteratura e dataset completati; fonti e limiti integrati nella [sintesi delle evidenze](sintesi_evidenze_modello_piv.md).
+- [x] Step 3 — Verifiche mirate Neal/Cardiff e sintesi completate: [report R2](fase2_report_R2.md). Le verifiche non calibrano i rigetti in combustione.
+- [x] Step 4A — Scenario e contratto fissati con [R1](decisione_R1.md), [R2](decisione_R2.md) e specifica v1.1.
+- [x] Step 4B — Generatore implementato e qualificato, inclusa regressione v1/v1.1 e confronto fra macchine: [report R2](fase2_report_R2.md).
+- [x] Step 5 — Prima campagna di 35 training, valutazioni e post-processing completata, consolidata e revisionata: [risultati](risultati_consolidati.md).
+- [ ] Eventuali training condizionati T8–T11: non eseguiti, da decidere separatamente.
+- [ ] Valutazione confermativa su TEST: non eseguita, richiede preregistrazione e autorizzazione dedicata.
 
 Nessun agente o nuovo esperimento è avviato dalla pubblicazione di questo documento.

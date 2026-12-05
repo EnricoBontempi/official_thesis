@@ -1,5 +1,11 @@
 # PIV virtuale
 
+**Stato al 4 dicembre 2026 (America/New_York): prima campagna completata, consolidata e revisionata.** Il modello virtuale di osservazione PIV v1.1 è implementato e qualificato; sono conclusi i 35 training principali e le valutazioni best/last, incluse le integrazioni T7 su E0 e U4/U6. Sono disponibili il [rapporto consolidato](risultati_consolidati.md) e l'[indice del pacchetto definitivo](../../results/piv/consolidated_package/package/INDEX.md). La [verifica finale indipendente](https://github.com/EnricoBontempi/official_thesis/blob/6e2658dff8ee8628a60db13c1bd0b2af32a4cdef/mese3/02_virtual_piv/chiusura_consolidamento_neon.md) ha confermato le correzioni numeriche, di provenienza, accounting e figure; le rettifiche testuali residue sono recepite nel rapporto.
+
+I risultati sono di sviluppo su `VAL123` e `seen220`, con T LES come riferimento. **TEST resta chiuso; i training condizionati T8–T11 non sono stati eseguiti e richiedono una decisione successiva.** Restano dichiarati i limiti su orientamento, risoluzione LES e rigetti non calibrati in fiamma. La chiusura riguarda questa campagna e il suo modello PIV documentato, senza validazione sperimentale della T.
+
+---
+
 **Qui costruiamo e studiamo il problema di ricostruzione da osservazioni di velocità motivate dalla PIV.**
 
 L’ordine è:
@@ -14,7 +20,7 @@ L’ordine è:
 
 ---
 
-Stato al 25 novembre 2026: [roadmap 02](roadmap02.md) pubblicata; step 1 completato e approvato da Enrico dopo il confronto delle tre letture di Sciacchitano. Consegna: [scheda critica integrata](step1_sciacchitano.md). Prossimo passo: preparare i prompt dei due scout dello step 2 nella chat di missione. Nessuno scouting o esperimento avviato da questo aggiornamento. Per contesto e coordinamento: [indice delle missioni](../README.md).
+**Cronologia — stato al 25 novembre 2026:** [roadmap 02](roadmap02.md) pubblicata; step 1 completato e approvato da Enrico dopo il confronto delle tre letture di Sciacchitano. Consegna: [scheda critica integrata](step1_sciacchitano.md). Prossimo passo: preparare i prompt dei due scout dello step 2 nella chat di missione. Nessuno scouting o esperimento avviato da questo aggiornamento. Per contesto e coordinamento: [indice delle missioni](../README.md).
 
 ---
 
