@@ -135,7 +135,7 @@ def main() -> int:
 
     # Load DenseUNet model and weights
     model = build_dense_unet_from_config(ROOT / "configs/models/unet_small.yaml").to(device)
-    ck_meta = load_epoch_checkpoint(ck_path, model=model, optimizer=None, scheduler=None, map_location=device, restore_rng=False)
+    ck_meta = load_epoch_checkpoint(ck_path, model=model, map_location=device, restore_rng=False, require_resumable=False)
     model.eval()
     epoch = int((ck_meta.get("epoch_state") or {}).get("epoch", -1))
     wsha = weights_sha(model.state_dict())
@@ -195,8 +195,8 @@ def main() -> int:
                 obs = p["piv_obs"].obs
                 if not bool(obs.mask.all()):
                     raise RuntimeError("DenseUNet U4/U6 requires all 16,384 nodes observed")
-                vi_n = np.asarray(obs.vi_norm, dtype=np.float32)
-                vj_n = np.asarray(obs.vj_norm, dtype=np.float32)
+                vi_n = np.asarray(obs.velocity_values_norm[:, 0], dtype=np.float32).reshape(128, 128)
+                vj_n = np.asarray(obs.velocity_values_norm[:, 1], dtype=np.float32).reshape(128, 128)
                 xt = dense_fields_to_input_tensor(
                     vi_norm=vi_n,
                     vj_norm=vj_n,
