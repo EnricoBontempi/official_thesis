@@ -1,0 +1,17 @@
+=== ORIGINAL POSTPROC REPO FORENSICS ===
+pwd: /orcd/home/002/bontempi/projects/official_thesis_piv_run
+HEAD: 1b3012da4cfc464d2b48284edd25ca3e7a941cb7
+status --porcelain:
+?? .git_commit
+diff --stat HEAD:
+stat .git_commit:
+  File: .git_commit
+  Size: 41        	Blocks: 0          IO Block: 65536  regular file
+Device: 71h/113d	Inode: 9292341536555087568  Links: 1
+Access: (0664/-rw-rw-r--)  Uid: (207804/bontempi)   Gid: (100207804/bontempi)
+Access: 2026-12-04 21:14:35.615558000 -0500
+Modify: 2026-11-27 21:49:59.124187000 -0500
+Change: 2026-11-27 21:49:59.124187000 -0500
+ Birth: 2026-11-27 20:47:50.448382000 -0500
+cat .git_commit:
+1b3012da4cfc464d2b48284edd25ca3e7a941cb7

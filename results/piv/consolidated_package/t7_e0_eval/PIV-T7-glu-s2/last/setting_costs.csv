@@ -1,0 +1,7 @@
+run_id,checkpoint_kind,eval_config,role,replica,n_frames,wall_s
+PIV-T7-glu-s2,last,E0,seen_train_eval,0,220,23.77353383996524
+PIV-T7-glu-s2,last,E0,seen_train_eval,1,220,23.612995216040872
+PIV-T7-glu-s2,last,E0,seen_train_eval,2,220,23.67542574100662
+PIV-T7-glu-s2,last,E0,val_eval,0,123,10.309648275957443
+PIV-T7-glu-s2,last,E0,val_eval,1,123,10.031436620978639
+PIV-T7-glu-s2,last,E0,val_eval,2,123,10.041431497083977

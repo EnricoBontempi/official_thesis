@@ -1,0 +1,28 @@
+[2026-12-04T21:47:39-05:00] smoke host=node3006 job=31703281 sha=fbe7a1b8acb26605d266e7162ed33010e751e134
+self.retain_cls is True ! 
+self.retain_lat is False ! 
+[2026-12-04T21:47:49-0500] piv_t7_e0 done PIV-T7-glu-s0/best ep=500 val_E0=47.5048 (ref=39.21407385832858) seen_E0=32.6792 (ref=48.25355788246382) pass=True
+[2026-12-04T21:47:56-0500] piv_u4u6 done U4-dense-unet-on-s0 E3 val=30.9128 (ref=26.9315) seen=26.4259 (ref=37.6755) pass=True
+self.retain_cls is True ! 
+self.retain_lat is False ! 
+GPU_GLU_REPRO: {
+  "PIV-B-in": {
+    "max_abs_diff_vs_saved_npz_K": 0.00012205986422486603,
+    "mean_abs_diff_vs_saved_npz_K": 5.85850661766682e-05,
+    "rmse_K": 44.54007212371932,
+    "obs_hash": "4ad973209fd186f3c6ae6c2121350edeced8ec2f10a6e88d705941f6186d1ae6"
+  },
+  "SENS-EDGE-B-in": {
+    "max_abs_diff_vs_saved_npz_K": 0.00012205317443658714,
+    "mean_abs_diff_vs_saved_npz_K": 5.659757128771009e-05,
+    "rmse_K": 314.2665198379074,
+    "obs_hash": "fc19417928a88027517543e12f721b7258df04ba786a012b40d4c869aafca69a"
+  },
+  "SENS-SWAP-B-in": {
+    "max_abs_diff_vs_saved_npz_K": 0.0001220569738507038,
+    "mean_abs_diff_vs_saved_npz_K": 4.815787645696956e-05,
+    "rmse_K": 449.6378966337796,
+    "obs_hash": "74f23b1edbd95b56f3a0fcb8912027fd5cf1947de06b6634eef33dfe19c77143"
+  }
+}
+[2026-12-04T21:48:02-05:00] SMOKE_ALL_PASS

@@ -1,0 +1,7 @@
+phase,records,completed,preempted,requeued,failed_or_cancelled,other_states,gpu_s,cpu_s,elapsed_s,gpu_h,cpu_h
+F2.7 profiling & smoke (GPU/CPU),17,12,0,0,5,0,2611,25948,3876,0.7252777777777778,7.207777777777777
+"Orchestration, guards & post-processing (CPU)",31,31,0,0,0,0,0,2708,781,0.0,0.7522222222222222
+Phase 3 existing checkpoints (GPU),13,12,0,0,1,0,40142,321136,40142,11.150555555555556,89.20444444444445
+Phase 4 continuation 1000->1200 (GPU),52,51,1,0,0,0,26989,215912,26989,7.496944444444445,59.97555555555556
+Phase 4 evaluation (GPU),35,35,0,0,0,0,176202,1409616,176202,48.945,391.56
+Phase 4 training (GPU),134,35,43,55,1,0,2009198,16073584,2009198,558.1105555555556,4464.884444444445

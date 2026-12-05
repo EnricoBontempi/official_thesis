@@ -1,0 +1,29 @@
+{
+  "checkpoint_epoch": 1080,
+  "checkpoint_file_sha256": "a5beb3135d52c9d261fd90f37175100ff055914b14631672eeb8293c575c86b9",
+  "checkpoint_kind": "last",
+  "checkpoint_weights_sha256": "7b80373cbb5ae2751d190ac4910a85bcb280e38d2a19d9b4f3f01a0e2574e8e3",
+  "eval_configs": [
+    "E0"
+  ],
+  "eval_git_sha": "fbe7a1b8acb26605d266e7162ed33010e751e134",
+  "family": "adapted_glu",
+  "group": "T7",
+  "model_seed": 2,
+  "replicas": [
+    0,
+    1,
+    2
+  ],
+  "roles": [
+    "seen_train_eval",
+    "val_eval"
+  ],
+  "run_id": "PIV-T7-glu-s2",
+  "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+  "train_cell": "BRIDGE-5pct-IDEAL",
+  "train_config_id": "E0",
+  "units_computed": 6,
+  "units_skipped_resume": 0,
+  "variant": "p_on"
+}

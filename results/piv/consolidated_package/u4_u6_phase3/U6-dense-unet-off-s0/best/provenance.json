@@ -1,0 +1,31 @@
+{
+  "checkpoint_epoch": 30,
+  "checkpoint_file_sha256": "8330730817dae5f674d981cdcd006e7cf97fa1d5f90a5365510c20b4099f8e01",
+  "checkpoint_kind": "best",
+  "checkpoint_weights_sha256": "945f733543e5a1c34c7f917b0bf735de8f66995efbee7e96b221232b81e46329",
+  "eval_configs": [
+    "E3",
+    "E4_star",
+    "E5_star"
+  ],
+  "eval_git_sha": "fbe7a1b8acb26605d266e7162ed33010e751e134",
+  "family": "dense_unet",
+  "group": "P3_dense",
+  "model_seed": 0,
+  "replicas": [
+    0,
+    1,
+    2
+  ],
+  "roles": [
+    "seen_train_eval",
+    "val_eval"
+  ],
+  "run_id": "U6-dense-unet-off-s0",
+  "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+  "train_cell": "DENSE-M2-IDEAL-full",
+  "train_config_id": "E3",
+  "units_computed": 18,
+  "units_skipped_resume": 0,
+  "variant": "p_off"
+}

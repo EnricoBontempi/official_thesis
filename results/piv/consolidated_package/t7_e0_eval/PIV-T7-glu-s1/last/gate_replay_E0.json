@@ -1,0 +1,27 @@
+{
+  "all_pass": true,
+  "checkpoint_file_sha256": "d5b2e6c1b3abf89911bc457098a1b24785752c23cfc4e7f3a241be54996187ff",
+  "checkpoint_kind": "last",
+  "checkpoint_weights_sha256": "56adc74d2e3463d5a7c2249349c87406c4accfbf34a04515da97895524f8c73a",
+  "delta_seen_K": 0.03584374525797074,
+  "delta_val_K": 0.0003724861764453635,
+  "epoch": 870,
+  "eval_config": "E0",
+  "run_id": "PIV-T7-glu-s1",
+  "seen_e0_macro_mean_K": 50.92831428228428,
+  "seen_e0_macro_per_replica_K": [
+    50.89318752957978,
+    50.60032232836728,
+    51.2914329889058
+  ],
+  "smoke": false,
+  "tolerance_K": 0.05,
+  "training_loop_seen_K": 50.89247053702631,
+  "training_loop_val_K": 48.20090283672028,
+  "val_e0_macro_mean_K": 48.20127532289673,
+  "val_e0_macro_per_replica_K": [
+    48.400254896172434,
+    47.96647039217774,
+    48.237100680340006
+  ]
+}

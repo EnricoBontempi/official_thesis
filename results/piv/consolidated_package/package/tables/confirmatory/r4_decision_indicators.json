@@ -1,0 +1,122 @@
+{
+  "D_REJ": {
+    "any_exceeds_t2_seed_std": true,
+    "comparisons": [
+      {
+        "eval_config": "SENS-REJ-clu-flag-A",
+        "exceeds_t2_seed_std": true,
+        "loss_K": 10.025173521791196,
+        "ref_pivA_mean_K": 26.434099396337615,
+        "ref_pivA_seed_std_K": 0.7042453637933729,
+        "rmse_mean_K": 36.45927291812881
+      },
+      {
+        "eval_config": "SENS-REJ-clu-sub-A",
+        "exceeds_t2_seed_std": false,
+        "loss_K": 0.060859396173839286,
+        "ref_pivA_mean_K": 26.434099396337615,
+        "ref_pivA_seed_std_K": 0.7042453637933729,
+        "rmse_mean_K": 26.494958792511454
+      },
+      {
+        "eval_config": "SENS-REJ-clu-sub5-A",
+        "exceeds_t2_seed_std": false,
+        "loss_K": 0.16751322296703464,
+        "ref_pivA_mean_K": 26.434099396337615,
+        "ref_pivA_seed_std_K": 0.7042453637933729,
+        "rmse_mean_K": 26.60161261930465
+      },
+      {
+        "eval_config": "SENS-REJ-iso-flag-A",
+        "exceeds_t2_seed_std": true,
+        "loss_K": 6.554534490434591,
+        "ref_pivA_mean_K": 26.434099396337615,
+        "ref_pivA_seed_std_K": 0.7042453637933729,
+        "rmse_mean_K": 32.988633886772206
+      },
+      {
+        "eval_config": "SENS-REJ-iso-sub-A",
+        "exceeds_t2_seed_std": false,
+        "loss_K": 0.04603724658767305,
+        "ref_pivA_mean_K": 26.434099396337615,
+        "ref_pivA_seed_std_K": 0.7042453637933729,
+        "rmse_mean_K": 26.480136642925288
+      },
+      {
+        "eval_config": "SENS-REJ-iso-sub5-A",
+        "exceeds_t2_seed_std": false,
+        "loss_K": 0.12007758962096204,
+        "ref_pivA_mean_K": 26.434099396337615,
+        "ref_pivA_seed_std_K": 0.7042453637933729,
+        "rmse_mean_K": 26.554176985958577
+      }
+    ],
+    "status": "evaluated",
+    "t2_n_seeds": 5,
+    "t2_seed_std_K": 0.7042453637933729
+  },
+  "D_kern_train_T10": {
+    "comparisons": [
+      {
+        "eval_config": "SENS-TH-A",
+        "exceeds_t2_seed_std": false,
+        "loss_K": 0.1627493215197653,
+        "ref_pivA_mean_K": 26.434099396337615,
+        "ref_pivA_seed_std_K": 0.7042453637933729,
+        "rmse_mean_K": 26.59684871785738
+      }
+    ],
+    "status": "evaluated",
+    "t2_n_seeds": 5,
+    "t2_seed_std_K": 0.7042453637933729
+  },
+  "D_mix": {
+    "any_exceeds_seed_std": true,
+    "comparisons": [
+      {
+        "direction": "A_to_B",
+        "exceeds_target_seed_std": true,
+        "family": "sparse_unet",
+        "target_n_seeds": 5,
+        "target_own_rmse_K": 42.55865740104274,
+        "target_seed_std_K": 2.1997763746306602,
+        "transfer_cost_K": 141.44445371467197,
+        "transfer_rmse_K": 184.00311111571472
+      },
+      {
+        "direction": "B_to_A",
+        "exceeds_target_seed_std": true,
+        "family": "sparse_unet",
+        "target_n_seeds": 5,
+        "target_own_rmse_K": 26.434099396337615,
+        "target_seed_std_K": 0.7042453637933729,
+        "transfer_cost_K": 118.43787548566783,
+        "transfer_rmse_K": 144.87197488200545
+      },
+      {
+        "direction": "A_to_B",
+        "exceeds_target_seed_std": true,
+        "family": "adapted_glu",
+        "target_n_seeds": 3,
+        "target_own_rmse_K": 47.10817391471448,
+        "target_seed_std_K": 1.5724628076197866,
+        "transfer_cost_K": 363.77217009604027,
+        "transfer_rmse_K": 410.88034401075475
+      },
+      {
+        "direction": "B_to_A",
+        "exceeds_target_seed_std": true,
+        "family": "adapted_glu",
+        "target_n_seeds": 3,
+        "target_own_rmse_K": 36.14551919759709,
+        "target_seed_std_K": 0.9894116611764575,
+        "transfer_cost_K": 281.7246090303856,
+        "transfer_rmse_K": 317.87012822798266
+      }
+    ],
+    "status": "evaluated"
+  },
+  "checkpoint_kind": "best",
+  "note": "Quantitative indicators for R4 review (roadmap \u00a75, decisione_R1 \u00a75); decision belongs to Enrico.",
+  "role": "val_eval"
+}

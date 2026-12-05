@@ -1,0 +1,142 @@
+{
+  "entries": [
+    {
+      "condition": "0NH3_0.85.h5",
+      "eval_config": "E0",
+      "frame_index": 1600,
+      "key": "E0|seen_train_eval|0NH3_0.85.h5|1600",
+      "replica": 0,
+      "rmse_K_from_fields": 26.330183268845502,
+      "rmse_K_per_frame_csv": 26.330183655828694,
+      "role": "seen_train_eval"
+    },
+    {
+      "condition": "0NH3_0.85.h5",
+      "eval_config": "E0",
+      "frame_index": 2000,
+      "key": "E0|seen_train_eval|0NH3_0.85.h5|2000",
+      "replica": 0,
+      "rmse_K_from_fields": 37.79504747208284,
+      "rmse_K_per_frame_csv": 37.795047697755216,
+      "role": "seen_train_eval"
+    },
+    {
+      "condition": "40NH3_1.1.h5",
+      "eval_config": "E0",
+      "frame_index": 1600,
+      "key": "E0|seen_train_eval|40NH3_1.1.h5|1600",
+      "replica": 0,
+      "rmse_K_from_fields": 35.17298386029344,
+      "rmse_K_per_frame_csv": 35.17298386275376,
+      "role": "seen_train_eval"
+    },
+    {
+      "condition": "40NH3_1.1.h5",
+      "eval_config": "E0",
+      "frame_index": 2000,
+      "key": "E0|seen_train_eval|40NH3_1.1.h5|2000",
+      "replica": 0,
+      "rmse_K_from_fields": 29.017537003786295,
+      "rmse_K_per_frame_csv": 29.017536702629286,
+      "role": "seen_train_eval"
+    },
+    {
+      "condition": "80NH3_1.2.h5",
+      "eval_config": "E0",
+      "frame_index": 1600,
+      "key": "E0|seen_train_eval|80NH3_1.2.h5|1600",
+      "replica": 0,
+      "rmse_K_from_fields": 100.22484177152607,
+      "rmse_K_per_frame_csv": 100.22484166138092,
+      "role": "seen_train_eval"
+    },
+    {
+      "condition": "80NH3_1.2.h5",
+      "eval_config": "E0",
+      "frame_index": 2000,
+      "key": "E0|seen_train_eval|80NH3_1.2.h5|2000",
+      "replica": 0,
+      "rmse_K_from_fields": 69.28697805141012,
+      "rmse_K_per_frame_csv": 69.28697821241563,
+      "role": "seen_train_eval"
+    },
+    {
+      "condition": "0NH3_1.05.h5",
+      "eval_config": "E0",
+      "frame_index": 400,
+      "key": "E0|val_eval|0NH3_1.05.h5|400",
+      "replica": 0,
+      "rmse_K_from_fields": 35.95285073475047,
+      "rmse_K_per_frame_csv": 35.95285149940799,
+      "role": "val_eval"
+    },
+    {
+      "condition": "0NH3_1.05.h5",
+      "eval_config": "E0",
+      "frame_index": 1000,
+      "key": "E0|val_eval|0NH3_1.05.h5|1000",
+      "replica": 0,
+      "rmse_K_from_fields": 41.87797571490781,
+      "rmse_K_per_frame_csv": 41.87797588810979,
+      "role": "val_eval"
+    },
+    {
+      "condition": "20NH3_1.1.h5",
+      "eval_config": "E0",
+      "frame_index": 400,
+      "key": "E0|val_eval|20NH3_1.1.h5|400",
+      "replica": 0,
+      "rmse_K_from_fields": 48.340043503152536,
+      "rmse_K_per_frame_csv": 48.340043585380144,
+      "role": "val_eval"
+    },
+    {
+      "condition": "20NH3_1.1.h5",
+      "eval_config": "E0",
+      "frame_index": 1000,
+      "key": "E0|val_eval|20NH3_1.1.h5|1000",
+      "replica": 0,
+      "rmse_K_from_fields": 34.1180486334965,
+      "rmse_K_per_frame_csv": 34.11804867304568,
+      "role": "val_eval"
+    },
+    {
+      "condition": "40NH3_0.9.h5",
+      "eval_config": "E0",
+      "frame_index": 400,
+      "key": "E0|val_eval|40NH3_0.9.h5|400",
+      "replica": 0,
+      "rmse_K_from_fields": 24.35836532736922,
+      "rmse_K_per_frame_csv": 24.35836526310138,
+      "role": "val_eval"
+    },
+    {
+      "condition": "40NH3_0.9.h5",
+      "eval_config": "E0",
+      "frame_index": 1000,
+      "key": "E0|val_eval|40NH3_0.9.h5|1000",
+      "replica": 0,
+      "rmse_K_from_fields": 33.04902751874474,
+      "rmse_K_per_frame_csv": 33.049027943360365,
+      "role": "val_eval"
+    }
+  ],
+  "file": "fields_selected_best.npz",
+  "file_sha256": "31c49c82623fa28483c48bfe2946cd413f75228d530560a531370a2465aa1dec",
+  "format": "piv_selected_fields_v1",
+  "identity": {
+    "checkpoint_epoch": 500,
+    "checkpoint_file_sha256": "fa576f4cd82d67ab96b1906fe79e89fdce4a904d790c5684275326e04ed5d151",
+    "checkpoint_kind": "best",
+    "checkpoint_weights_sha256": "7a317c3b9904afa98b7409da9fd975d901e211b35f3882a79db3b88b3fee4a85",
+    "eval_git_sha": "fbe7a1b8acb26605d266e7162ed33010e751e134",
+    "family": "adapted_glu",
+    "group": "T7",
+    "model_seed": 0,
+    "run_id": "PIV-T7-glu-s0",
+    "spec_sha256": "607510895c24a324a230e3f96a739daf6507f30c531693ffbc7bb2f0a2d842d2",
+    "train_cell": "BRIDGE-5pct-IDEAL",
+    "train_config_id": "E0",
+    "variant": "p_on"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "all_pass": true,
+  "boundary_treatment_note": "E4_star and E5_star apply MHG filter (W=1.3 mm) truncated & renormalized on all 16,384 nodes without border exclusion, because U4/U6 have no mask channel (roadmap \u00a74.2).",
+  "checkpoint_file_sha256": "6d456abcb5653c16a7a90df40eda377caf42ffb94fd829a65f4c06be58a03634",
+  "checkpoint_weights_sha256": "1fd25b78646b8f714e62600ba2aa3b9f6041f733ab1ccfb080d3f345545a569c",
+  "delta_seen_K": 0.0,
+  "delta_val_K": 0.0,
+  "e3_seen_macro_K": 37.675490288478024,
+  "e3_val_macro_K": 26.931456559998264,
+  "epoch": 160,
+  "model_id": "U4-dense-unet-on-s0",
+  "month2_ref_seen_K": 37.675490288478024,
+  "month2_ref_val_K": 26.931456559998264,
+  "smoke": false,
+  "tolerance_K": 0.05
+}
