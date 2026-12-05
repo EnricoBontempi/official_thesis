@@ -134,8 +134,7 @@ def main() -> int:
     torch.backends.cudnn.allow_tf32 = False
 
     # Load DenseUNet model and weights
-    model_yaml = yaml.safe_load((ROOT / "configs/models/unet_small.yaml").read_text(encoding="utf-8"))
-    model = build_dense_unet_from_config(model_yaml).to(device)
+    model = build_dense_unet_from_config(ROOT / "configs/models/unet_small.yaml").to(device)
     ck_meta = load_epoch_checkpoint(ck_path, model=model, optimizer=None, scheduler=None, map_location=device, restore_rng=False)
     model.eval()
     epoch = int((ck_meta.get("epoch_state") or {}).get("epoch", -1))
